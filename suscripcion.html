@@ -235,8 +235,8 @@
       <p class="price d" id="precio"><span class="t">pronto</span></p>
       <p class="por" id="por-mes" hidden>por mes</p>
       <p class="quedan" id="quedan" hidden></p>
-      <a class="btn" id="boton" href="https://portal.liscreativestudio.com/suscribirme">Quiero suscribirme →</a>
-      <p class="chico" id="chico">Pagás con Mercado Pago, volvés a la web, elegís tu clave y entrás. Si ya sos socia, entrás desde <a href="https://portal.liscreativestudio.com/login">el portal</a>.</p>
+      <a class="btn" id="boton" href="https://socias.liscreativestudio.com/suscribirme">Quiero suscribirme →</a>
+      <p class="chico" id="chico">Pagás con Mercado Pago, volvés a la web, elegís tu clave y entrás. Si ya sos socia, entrás desde <a href="https://socias.liscreativestudio.com/login">socias.liscreativestudio.com</a>.</p>
     </div>
   </section>
 
@@ -265,7 +265,7 @@
 
   <script>
     // Precio y lugares: los pone Orne desde el portal (Comercial → Socias)
-    fetch('https://portal.liscreativestudio.com/api/suscripcion/estado').then(function (r) { return r.json(); }).then(function (e) {
+    fetch('https://socias.liscreativestudio.com/api/suscripcion/estado').then(function (r) { return r.json(); }).then(function (e) {
       var boton = document.getElementById('boton');
       if (e.precio) {
         document.getElementById('precio').innerHTML = '$' + Number(e.precio).toLocaleString('es-AR');

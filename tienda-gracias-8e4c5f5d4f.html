@@ -47,6 +47,12 @@
   .steps span { font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--gray); padding-top: 3px; }
   .note { margin-top: 32px; font-size: 15px; color: var(--gray); line-height: 1.6; }
   .note a { color: var(--blue); }
+  .socias { margin-top: 48px; background: var(--ink); color: var(--cream); border-radius: 18px; padding: 32px 30px; display: grid; gap: 14px; }
+  .socias .eye { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+  .socias h3 { font-family: 'Inter Tight', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: -.04em; line-height: .95; font-size: clamp(1.8rem, 4.4vw, 2.5rem); }
+  .socias h3 em { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; letter-spacing: -.01em; font-weight: 400; }
+  .socias p { font-size: 16px; line-height: 1.6; color: #d8cebf; max-width: 560px; }
+  .socias a { justify-self: start; background: var(--cream); color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 14px 22px; border-radius: 4px; }
   @media (max-width: 640px) { .card { grid-template-columns: 1fr; } .card img { border-right: none; border-bottom: 1px solid var(--ink); aspect-ratio: 4/3; } main { padding-top: 44px; } }
 </style>
 </head>
@@ -67,6 +73,12 @@
       <li><span>02</span><div><b>Completá lo que está entre [corchetes]</b> y ponele tu marca: colores, tipografías y fotos.</div></li>
       <li><span>03</span><div><b>Guardá el PDF de entrega</b>, que tiene todos los enlaces, por si cerrás esta página.</div></li>
     </ol>
+    <section class="socias" id="socias">
+      <span class="eye">Socias · la suscripción de LIS</span>
+      <h3>Si esta plantilla te sirvió, <em>hay más</em></h3>
+      <p>Socias es la suscripción donde están las herramientas que uso para ponerle precio a un proyecto, presupuestar y seguir a mis clientes, con una plantilla nueva cada mes que no está en la tienda. Además, cada 3 meses elegís otra plantilla de la tienda de regalo. Hasta el 15 de enero está a $7.900 por mes, y ese precio te queda fijo.</p>
+      <a href="/suscripcion?utm_source=tienda&utm_medium=gracias">Conocer Socias →</a>
+    </section>
     <p class="note">¿Algo no abre o te queda alguna duda? Escribime a <a href="mailto:hello@liscreativestudio.com">hello@liscreativestudio.com</a> y te lo mando por mail. Orne</p>
   </main>
 <script>
@@ -91,7 +103,7 @@
     boton(prod.zip ? 'Solo la guía (PDF)' : 'Descargar el PDF de entrega', prod.pdf, true, true);
     if (!prod.links.length && prod.firmas) document.getElementById('lead').textContent = 'Acá tenés tu generador de firmas. Descargalo y abrilo con doble clic, y guardá también el PDF de entrega.';
     // Regalo de socias (viene del área): no es una compra, así que no se mide como venta
-    if (q.get('regalo')) { var t = document.querySelector('h1'); if (t) t.innerHTML = 'Tu regalo <em>de socia</em>'; return; }
+    if (q.get('regalo')) { var so = document.getElementById('socias'); if (so) so.remove(); var t = document.querySelector('h1'); if (t) t.innerHTML = 'Tu regalo <em>de socia</em>'; return; }
     var key = 'lis-compra-' + p + '-' + (q.get('payment_id') || '');
     try { if (localStorage.getItem(key) === '1') return; localStorage.setItem(key, '1'); } catch (e) {}
     gtag('event', 'purchase', { value: pagado, currency: 'ARS', items: [{ item_name: prod.nombre, price: pagado }] });

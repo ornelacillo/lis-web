@@ -90,6 +90,8 @@
     if (prod.zip) { boton('Descargar el kit (ZIP)', prod.zip, false, true); document.getElementById('pasos').style.display = 'none'; document.getElementById('lead').textContent = 'Acá tenés tu kit. Descargalo ahora y guardalo en tu compu, porque esta página es solo para vos.'; }
     boton(prod.zip ? 'Solo la guía (PDF)' : 'Descargar el PDF de entrega', prod.pdf, true, true);
     if (!prod.links.length && prod.firmas) document.getElementById('lead').textContent = 'Acá tenés tu generador de firmas. Descargalo y abrilo con doble clic, y guardá también el PDF de entrega.';
+    // Regalo de socias (viene del área): no es una compra, así que no se mide como venta
+    if (q.get('regalo')) { var t = document.querySelector('h1'); if (t) t.innerHTML = 'Tu regalo <em>de socia</em>'; return; }
     var key = 'lis-compra-' + p + '-' + (q.get('payment_id') || '');
     try { if (localStorage.getItem(key) === '1') return; localStorage.setItem(key, '1'); } catch (e) {}
     gtag('event', 'purchase', { value: pagado, currency: 'ARS', items: [{ item_name: prod.nombre, price: pagado }] });

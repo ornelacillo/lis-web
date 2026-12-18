@@ -707,6 +707,7 @@ a, a:hover, a:focus { text-decoration: none !important; }
   <style>
     /* ── TIENDA (6/11/2026): grilla de productos, precio y escalones ── */
     .shop-section { max-width: 1100px; margin: 0 auto; padding: 100px 60px 20px; }
+    #plantillas { padding-top: 150px; } /* sin hero desde el 18/12/2026: arranca acá, debajo del menú */
     .shop-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 44px; }
     .shop-head p { font-size: 16px; color: #555; line-height: 1.7; }
     .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -876,31 +877,10 @@ a, a:hover, a:focus { text-decoration: none !important; }
     <a href="/#contact" onclick="closeMenu()">contact</a>
   </div>
 
-  <!-- ══ HERO ══ -->
-  <div class="page-hero palabras">
-    <div class="pal-inner">
-      <h1 class="pal-comp" aria-label="Tienda para creativos con las plantillas que uso en LIS, de la bienvenida a la entrega">
-        <span class="w" style="--x:44%;--y:0%;--r:9deg;--s:13.5cqw;--mx:6%;--my:0%;--mr:7deg;--ms:25cqw">Tienda</span>
-        <span class="w" style="--x:73%;--y:25%;--r:24deg;--s:7cqw;--mx:58%;--my:19%;--mr:16deg;--ms:12cqw">para</span>
-        <span class="w" style="--x:33%;--y:21%;--r:15deg;--s:7cqw;--mx:2%;--my:27%;--mr:11deg;--ms:13cqw">creativos</span>
-        <span class="w" style="--x:25%;--y:35%;--r:18deg;--s:7cqw;--mx:40%;--my:40%;--mr:16deg;--ms:12cqw">con las</span>
-        <span class="w" style="--x:18%;--y:46%;--r:20deg;--s:7cqw;--mx:0%;--my:49%;--mr:12deg;--ms:13cqw">plantillas</span>
-        <span class="w" style="--x:3%;--y:62%;--r:10deg;--s:7cqw;--mx:8%;--my:62%;--mr:14deg;--ms:12cqw">que uso</span>
-        <span class="w" style="--x:97%;--y:24%;--r:90deg;--s:7cqw;--mx:60%;--my:68%;--mr:18deg;--ms:12cqw">en LIS,</span>
-        <span class="w" style="--x:0%;--y:80%;--r:0deg;--s:7cqw;--mx:0%;--my:82%;--mr:0deg;--ms:9.4cqw">de la bienvenida</span>
-        <span class="w" style="--x:49%;--y:94%;--r:0deg;--s:6.6cqw;--mx:14%;--my:90%;--mr:0deg;--ms:9.4cqw">a la entrega.</span>
-        <span class="pal-sello" aria-hidden="true"><svg viewBox="0 0 200 200"><polygon points="100.0,8.0 118.1,32.4 146.0,20.3 149.5,50.5 179.7,54.0 167.6,81.9 192.0,100.0 167.6,118.1 179.7,146.0 149.5,149.5 146.0,179.7 118.1,167.6 100.0,192.0 81.9,167.6 54.0,179.7 50.5,149.5 20.3,146.0 32.4,118.1 8.0,100.0 32.4,81.9 20.3,54.0 50.5,50.5 54.0,20.3 81.9,32.4"/></svg><b>desde<br>$3.900</b></span>
-      </h1>
-      <div class="pal-pie fi-load fi-d2">
-        <a href="#plantillas" class="hero-nl-link hero-azul">Ver las plantillas <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-  </div>
-
   <!-- ══ PLANTILLAS ══ -->
   <section class="shop-section" id="plantillas">
     <div class="shop-head">
-      <h2 class="res-title">Plantillas <em>para tu estudio</em></h2>
+      <h1 class="res-title">Plantillas <em>para tu estudio</em></h1>
       <p>Durante años armé cada documento de cero y expliqué lo mismo en cada proyecto. Estas son las plantillas que diseñé para ordenar todo eso, las mismas que uso hoy con mis clientes, editables en Canva para que les pongas tu marca.</p>
     </div>
     <div class="shop-grid">

@@ -71,6 +71,16 @@ const PRODUCTOS = {
     volver: "/tienda#plantillas",
     hasta: "2026-12-01T03:00:00Z",
   },
+  // Taller en vivo "Presentá para que te digan que sí" (18/12/2026): preventa $34.900 hasta el 31/1, después $54.900.
+  // Se cierra cuando empieza el primer encuentro (martes 9/2, 19 h de Argentina). Incluye las tres plantillas de presentación.
+  "taller-presentaciones": {
+    title: "Taller Presentá para que te digan que sí · LIS. Creative Studio",
+    unit_price: 34900,
+    despues: { desde: "2027-02-01T03:00:00Z", unit_price: 54900 },
+    gracias: "/taller-presentaciones-reserva-7d2e9b4a1c",
+    volver: "/taller-presentaciones#anotarme",
+    hasta: "2027-02-09T22:00:00Z",
+  },
   // Masterclass 01: en pausa desde el 11/11/2026 (vuelve en 2027). Sin producto, el link viejo lleva a /tienda.
 };
 
@@ -100,7 +110,8 @@ export default async function handler(req, res) {
   const prod = PRODUCTOS[id];
   const respaldo = `mailto:hello@liscreativestudio.com?subject=${encodeURIComponent("Quiero comprar: " + (prod ? prod.title : "un producto de la tienda"))}`;
   if (!prod) return redirect(`${SITIO}/tienda`);
-  if (prod.hasta && Date.now() > Date.parse(prod.hasta)) return redirect(`${SITIO}/tienda#plantillas`);
+  if (prod.hasta && Date.now() > Date.parse(prod.hasta)) return redirect(`${SITIO}${prod.volver || "/tienda#plantillas"}`);
+  const precio = prod.despues && Date.now() >= Date.parse(prod.despues.desde) ? prod.despues.unit_price : prod.unit_price;
   if (prod.desde && Date.now() < Date.parse(prod.desde)) return redirect(`${SITIO}/tienda#plantillas`);
   const token = process.env.MP_ACCESS_TOKEN;
   if (!token) return redirect(respaldo);
@@ -110,7 +121,7 @@ export default async function handler(req, res) {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        items: [{ id, title: prod.title, quantity: 1, unit_price: prod.unit_price, currency_id: "ARS" }],
+        items: [{ id, title: prod.title, quantity: 1, unit_price: precio, currency_id: "ARS" }],
         back_urls: {
           success: `${SITIO}${prod.gracias}`,
           pending: `${SITIO}${prod.volver || "/tienda#plantillas"}`,

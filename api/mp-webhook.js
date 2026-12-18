@@ -19,11 +19,12 @@ const ENTREGAS = {
   "sistema": "/tienda-gracias-8e4c5f5d4f?p=sistema",
   "sistema-vuelve": "/tienda-gracias-8e4c5f5d4f?p=sistema",
   "masterclass-ia": "/masterclass-ia-reserva-3f9a1c7e2b",
+  "taller-presentaciones": "/taller-presentaciones-reserva-7d2e9b4a1c",
 };
 const NOMBRES = {
   "kit-bienvenida": "Kit de bienvenida", "propuesta": "Propuesta comercial", "conceptboards": "Conceptboards",
   "entrega-identidad": "Entrega de identidad", "manual-de-marca": "Manual de marca", "entrega-web": "Entrega de web",
-  "presupuesto": "Presupuesto y recibo", "firmas": "Firmas de mail", "sistema": "Sistema de freelance a estudio", "sistema-vuelve": "Sistema de freelance a estudio", "masterclass-ia": "Masterclass Así usamos la IA en LIS",
+  "presupuesto": "Presupuesto y recibo", "firmas": "Firmas de mail", "sistema": "Sistema de freelance a estudio", "sistema-vuelve": "Sistema de freelance a estudio", "masterclass-ia": "Masterclass Así usamos la IA en LIS", "taller-presentaciones": "Taller Presentá para que te digan que sí",
 };
 const GRUPO = "Compró en la tienda";
 // Trustpilot (AFS, activado el 24/11/2026): un mail a esta dirección con los datos de quién compró

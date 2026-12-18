@@ -708,12 +708,15 @@ a, a:hover, a:focus { text-decoration: none !important; }
     /* ── TIENDA (6/11/2026): grilla de productos, precio y escalones ── */
     .shop-section { max-width: 1100px; margin: 0 auto; padding: 100px 60px 20px; }
     #plantillas { padding-top: 150px; } /* sin hero desde el 18/12/2026: arranca acá, debajo del menú */
-    .shop-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 44px; }
+    .shop-head { display: flex; flex-direction: column; gap: 22px; margin-bottom: 48px; }
+    .shop-head p { max-width: 640px; }
     .shop-head p { font-size: 16px; color: #555; line-height: 1.7; }
     .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .p-card { border: 1px solid var(--black); border-radius: 18px; background: var(--white); padding: 34px 30px 30px; display: flex; flex-direction: column; transition: box-shadow .3s, transform .3s; }
     .p-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,.06); transform: translateY(-2px); }
-    .p-card .res-title { font-size: clamp(1.35rem, 2vw, 1.7rem); margin-bottom: 14px; }
+    .p-card .res-tag { padding: 0; border: 0; margin-bottom: 4px; }
+    .p-card .res-title { font-size: clamp(1.7rem, 2.4vw, 2.15rem); line-height: 1; margin-bottom: 16px; }
+    .shop-head .res-title { font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: .95; margin-bottom: 0; }
     .p-card .res-desc { font-size: 14.5px; margin-bottom: 14px; }
     .p-inc { list-style: none; margin: 4px 0 22px; padding: 0; border-top: 1px solid #ddd; }
     .p-inc li { font-size: 13.5px; color: #444; padding: 9px 0; border-bottom: 1px solid #ddd; line-height: 1.45; }

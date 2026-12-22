@@ -235,6 +235,7 @@
       <p class="price d" id="precio"><span class="t">pronto</span></p>
       <p class="por" id="por-mes" hidden>por mes</p>
       <p class="quedan" id="quedan" hidden></p>
+      <p class="chico" id="hasta" style="text-wrap:balance" hidden>Es el precio de lanzamiento, hasta el 15 de enero. Si entrás antes, seguís pagando lo mismo mientras seas socia.</p>
       <a class="btn" id="boton" href="https://socias.liscreativestudio.com/suscribirme">Quiero suscribirme →</a>
       <p class="chico" id="chico">Pagás con Mercado Pago, volvés a la web, elegís tu clave y entrás. Si ya sos socia, entrás desde <a href="https://socias.liscreativestudio.com/login">socias.liscreativestudio.com</a>.</p>
     </div>
@@ -270,6 +271,8 @@
       if (e.precio) {
         document.getElementById('precio').innerHTML = '$' + Number(e.precio).toLocaleString('es-AR');
         document.getElementById('por-mes').hidden = false;
+        // Precio de lanzamiento: se ve solo con $7.900 y hasta el 15/1/2027 a las 23:59 (hora de Argentina)
+        if (e.abierta && Number(e.precio) === 7900 && Date.now() < Date.parse('2027-01-16T00:00:00-03:00')) document.getElementById('hasta').hidden = false;
       }
       if (e.quedan != null && e.abierta) { var q = document.getElementById('quedan'); q.textContent = 'Quedan ' + e.quedan + ' lugares con este precio'; q.hidden = false; }
       if (!e.abierta) {

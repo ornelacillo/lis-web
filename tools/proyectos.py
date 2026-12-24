@@ -596,7 +596,7 @@ CSS = '''<style>/* Páginas de proyecto (tools/proyectos.py) */
 .pj-back:hover { opacity: 1; }
 .pj-head { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-bottom: 56px; }
 .pj-title { font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: -.05em; line-height: .88; font-size: clamp(64px, 10vw, 156px); color: var(--ink); }
-.pj-bajada { font-family: var(--font-script); font-style: italic; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; margin-top: 18px; max-width: 520px; }
+.pj-bajada { font-family: 'Inter Tight', 'Inter', Helvetica, Arial, sans-serif; font-style: normal; font-size: clamp(18.04px, 1.8vw, 24.6px); line-height: 1.2; margin-top: 18px; max-width: 520px; font-weight: 300; }
 .pj-web { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; background: var(--ink); color: var(--cream); padding: 13px 24px; border-radius: 4px; font-family: Inter, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
 .pj-web:hover { background: var(--gray); }
 .pj-intro p { font-size: 17px; line-height: 1.6; margin-bottom: 16px; }
@@ -618,7 +618,7 @@ CSS = '''<style>/* Páginas de proyecto (tools/proyectos.py) */
 .pj-tienda a { flex-shrink: 0; display: inline-flex; background: #6f6b64; color: var(--cream); padding: 13px 24px; border-radius: 4px; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
 .pj-tienda a:hover { background: var(--ink); }
 .pj-next { display: block; padding: 72px 0 96px; text-decoration: none; color: var(--ink); }
-.pj-next span { display: block; font-family: var(--font-script); font-style: italic; font-size: 26px; margin-bottom: 8px; }
+.pj-next span { display: block; font-family: 'Inter Tight', 'Inter', Helvetica, Arial, sans-serif; font-style: normal; font-size: 21.32px; margin-bottom: 8px; font-weight: 300; }
 .pj-next strong { display: block; font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: -.05em; line-height: .9; font-size: clamp(48px, 8vw, 120px); transition: opacity .2s; }
 .pj-next:hover strong { opacity: .6; }
 @media (max-width: 860px) {

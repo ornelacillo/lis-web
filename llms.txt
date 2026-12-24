@@ -1,10 +1,17 @@
 # LIS. Creative Studio
 
-> Estudio de diseño gráfico y web en Rosario, Argentina, fundado en febrero de 2025 por Ornela Cillo, diseñadora gráfica con más de 8 años de experiencia. Especializado en identidad visual y diseño web para estudios de arquitectura, interiorismo, real estate y marcas creativas. Trabaja de forma remota con clientes en Argentina, España, Uruguay y otros países. Además arma plantillas, un programa y talleres para diseñadoras y creativas que quieren trabajar con un sistema propio.
+> LIS. Creative Studio es el estudio de diseño de Ornela Cillo en Rosario, Argentina: hace plantillas para diseñadoras y creativas freelance, escribe el newsletter Planta Libre y diseña identidades visuales y webs para estudios de arquitectura e interiorismo. Lo fundó en febrero de 2025 Ornela Cillo, diseñadora gráfica con más de 8 años de experiencia, y trabaja de forma remota con clientes en Argentina, España, Uruguay y otros países.
 
-## Servicios
-- Identidad visual: logo, paleta, tipografía, sistema de marca
-- Diseño web: sitios a medida, landing pages, experiencias digitales
+## Para diseñadoras y creativas freelance
+- [Tienda](https://liscreativestudio.com/tienda): plantillas editables en Canva (presupuesto y recibo, kit de bienvenida, propuesta comercial, conceptboards, entrega de identidad, manual de marca, entrega de web y firmas de mail) y el Sistema de freelance a estudio.
+- [Suscripción para creativos](https://liscreativestudio.com/suscripcion): herramientas para ponerle precio y presupuestar, una plantilla nueva cada mes, guías de proceso y una plantilla de la tienda de regalo cada 3 meses, por un precio mensual.
+- [Recursos gratis](https://liscreativestudio.com/freebies): la calculadora para saber cuánto cobrar, guías y plantillas.
+- [Planta Libre](https://liscreativestudio.com/blog): newsletter gratuito de los lunes sobre diseño y arquitectura, con agenda, novedades, recursos y una columna.
+
+## Para estudios de arquitectura e interiorismo
+- [Identidad visual](https://liscreativestudio.com/identidad-visual): logo, paleta, tipografías y sistema visual.
+- [Diseño web](https://liscreativestudio.com/web): sitios a medida con portfolio de obras.
+- [Test de tu web](https://liscreativestudio.com/test-de-tu-web): test gratuito de dos minutos con un puntaje y los arreglos más urgentes.
 
 ## Reseñas
 5.0 / 5 en Google (3 reseñas), destacando claridad de proceso y cumplimiento de plazos.
@@ -16,16 +23,6 @@
 - Contra: https://contra.com/liscreativestudio
 - Sortlist: https://www.sortlist.com/es/agency/lis-creative-studio
 - Behance: https://www.behance.net/ornelacillo
-
-## Páginas
-- /identidad-visual — Identidad Visual
-- /web — Diseño Web
-- /las-que-nos-quedamos — Las que nos quedamos: taller presencial para diseñadoras en Rosario, una mañana de enero de 2027 (fecha, lugar y precio a confirmar), 12 lugares con desayuno (repensar la marca propia: brief, moodboard y conceptboard).
-- /tienda — Tienda para diseñadores y creativos: plantillas editables en Canva (kit de bienvenida con contrato, propuesta, conceptboards, entrega de identidad, manual de marca, entrega de web, firmas de mail) , el Sistema de freelance a estudio con todas juntas y masterclases en vivo (01: Así usamos la IA en LIS, en preventa; 02: Paquetes cerrados, próximamente)
-- /masterclass — Masterclass "Así usamos la IA en LIS": cómo armar tu web con IA (Claude Code), con dominio propio y sin pagar hosting. Próximamente, en 2027, con lista de espera
-- /test-de-tu-web — Test de dos minutos para estudios de arquitectura, interiorismo, constructoras e inmobiliarias: puntaje de 10 para su web, los tres arreglos más urgentes y qué paquete conviene (Obra nueva, Refacción, Planta o a medida)
-- /freebies — Recursos gratuitos
-- /blog — Blog: artículos semanales sobre diseño, identidad y presencia digital
 
 ## Proyectos
 - [BWILD, web para un estudio de arquitectura e interiorismo en Buenos Aires](https://liscreativestudio.com/proyectos/bwild): LIS. Creative Studio diseñó y desarrolló la web de BWILD, un estudio de arquitectura e interiorismo de Buenos Aires: un sitio luminoso con las fotos de obra como protagonistas, sus tres líneas de trabajo (interiorismo, reformas y espacios de trabajo) explicadas en la portada, cada obra contada como un caso y un botón para agendar una llamada siempre a mano.
@@ -59,8 +56,8 @@
 - [Tu estudio también es una marca · Planta Libre N°01](https://liscreativestudio.com/blog/planta-libre-01) (2026-10-07): Tu estudio ya tiene una marca aunque nunca la hayas diseñado, porque tu cliente te conoce primero por la pantalla y en pocos segundos decide si le transmitís confianza. Si tus fotos, colores y tipografías no parecen del mismo estudio, o no se entiende qué hacés y para quién, hay algo para trabajar, y la prueba de los 5 segundos te ayuda a darte cuenta.
 
 ## English
-LIS. Creative Studio also has an English version for clients outside Argentina, with prices in USD.
-- /en — Home: visual identity and web design for architecture and interior design studios
+LIS. Creative Studio is Ornela Cillo's design studio in Rosario, Argentina: it makes templates for freelance designers and creatives, writes the Planta Libre newsletter, and designs visual identities and websites for architecture and interior design studios.
+- /en — Home
 - /en/visual-identity — Visual Identity
 - /en/web-design — Web Design
 - /en/press — Press kit

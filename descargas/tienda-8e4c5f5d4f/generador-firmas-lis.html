@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generador de firmas de mail · LIS. Creative Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@200;500;600;800&display=swap" rel="stylesheet">
 <style>
   /* Generador de firmas (tienda LIS, 6/11/2026). Se abre en el navegador, sin internet también (salvo las imágenes).
      La firma se arma con tablas y estilos en línea, que es lo que leen bien Gmail, Outlook y Apple Mail. */
@@ -12,8 +12,8 @@
   :root { --ink: #111111; --cream: #f5f1e8; --paper: #ebe5d8; --sand: #d9d2c3; --gray: #6f6b64; --blue: #2e54a0; }
   body { background: var(--cream); color: var(--ink); font-family: Inter, Arial, sans-serif; }
   header { padding: 56px 40px 30px; max-width: 1200px; margin: 0 auto; }
-  h1 { font-family: 'Inter Tight', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: -.05em; line-height: .9; font-size: clamp(40px, 6vw, 72px); }
-  h1 em, h2 em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -.01em; }
+  h1 { font-family: 'Inter Tight', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.05em; line-height: .9; font-size: clamp(40px, 6vw, 72px); }
+  h1 em, h2 em { font-style: normal; font-weight: 200; }
   header p { margin-top: 16px; font-size: 17px; line-height: 1.55; max-width: 640px; color: #3a3732; }
   main { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: start; }
   form { background: #fff; border: 1px solid var(--sand); border-radius: 16px; padding: 26px; display: grid; gap: 14px; }
@@ -33,7 +33,7 @@
   .copy button { font: 600 14px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; background: var(--blue); color: var(--cream); border: 0; border-radius: 100px; padding: 15px 26px; cursor: pointer; }
   #ok { font-size: 14px; color: var(--blue); opacity: 0; transition: opacity .3s; }
   .how { max-width: 1200px; margin: 0 auto; padding: 10px 40px 80px; }
-  .how h2 { font-family: 'Inter Tight', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: -.045em; font-size: 44px; line-height: .95; margin-bottom: 26px; }
+  .how h2 { font-family: 'Inter Tight', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.045em; font-size: 44px; line-height: .95; margin-bottom: 26px; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .card { background: #fff; border: 1px solid var(--sand); border-radius: 16px; padding: 24px; }
   .card h3 { font-family: 'Inter Tight', sans-serif; font-weight: 600; text-transform: uppercase; font-size: 18px; margin-bottom: 12px; }
@@ -133,7 +133,7 @@
       d.extraTxt && d.extraUrl && `<a href="${esc(url(d.extraUrl))}" style="color:${acc};text-decoration:underline;">${esc(d.extraTxt)}</a>`,
     ].filter(Boolean).join(sep);
     const nombre = `<p style="margin:0 0 4px 0;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">${esc(d.nombre)}</p>`;
-    const rol = d.rol ? `<p style="margin:0 0 8px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:14px;line-height:18px;color:#6f6b64;">${esc(d.rol)}</p>` : '';
+    const rol = d.rol ? `<p style="margin:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#6f6b64;">${esc(d.rol)}</p>` : '';
     const textos = `${nombre}${rol}${contacto ? `<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#111111;">${contacto}</p>` : ''}${links ? `<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;">${links}</p>` : ''}`;
     const redonda = d.forma === 'circulo';
     const img = d.img ? `<img src="${esc(url(d.img))}" ${redonda ? 'width="80" height="80"' : 'width="90"'} alt="${esc(d.nombre)}" style="display:block;${redonda ? 'width:80px;height:80px;border-radius:40px;object-fit:cover;' : 'width:90px;height:auto;'}border:0;">` : '';

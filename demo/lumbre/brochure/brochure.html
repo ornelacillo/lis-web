@@ -5,11 +5,11 @@
 <title>Lumbre · Brochure · Proyecto demo de LIS. Creative Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   @page{size:297mm 210mm;margin:0}
   :root{--carbon:#1A1A1A;--hueso:#F4F4F4;--brasa:#5E5E5E;--ambar:#BDBDBD;--ceniza:#8C8C8C;--linea:#E2E2E2;
-    --serif:'Inter Tight','Helvetica Neue',Arial,sans-serif;--sans:'Inter','Helvetica Neue',Arial,sans-serif;--script:'Instrument Serif',Georgia,serif}
+    --serif:'Inter Tight','Helvetica Neue',Arial,sans-serif;--sans:'Inter','Helvetica Neue',Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#888}
   body{font-family:var(--sans);color:var(--carbon);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -17,7 +17,7 @@
   @media print{html,body{background:none}.page{margin:0}}
   img{display:block}
   .serif{font-family:var(--serif);font-weight:300}
-  em{font-style:italic;color:var(--brasa)}
+  em{color:var(--brasa)}
   .eyebrow{font-size:9pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brasa)}
   .demo-note{position:absolute;left:14mm;bottom:9mm;font-size:7.5pt;color:var(--ceniza);letter-spacing:.02em}
   .dark .demo-note{color:rgba(244,244,244,.55)}
@@ -95,7 +95,7 @@
   .contra p{max-width:150mm;font-size:11pt}
   .contra .demo-box{margin-top:12mm;border:1px solid rgba(244,244,244,.5);padding:5mm 7mm;font-size:9.5pt;max-width:170mm}
   h1,h2,.h2,.tapa h1,.contra h2{font-family:var(--serif)!important;font-weight:500!important;text-transform:uppercase;letter-spacing:-.01em!important;line-height:1!important}
-  em{font-family:var(--script)!important;font-style:italic!important;font-weight:400!important;text-transform:none;letter-spacing:0!important}
+  em{font-style:normal}
   .contacto h2 em,.cta h2 em,.contra em{color:#D9D9D9!important}
   .eyebrow,.kicker{color:var(--ceniza)!important}
   .unidades .eyebrow,.numeros .eyebrow{color:var(--ambar)!important}
@@ -104,21 +104,20 @@
 <body>
 
 <!-- Símbolo reutilizable -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="logo" viewBox="0 0 520 110"><path d="M10 84 A38 38 0 0 1 86 84" fill="none" stroke-width="3" style="stroke:var(--txt,#1A1A1A)"/><line x1="0" y1="92" x2="96" y2="92" stroke-width="3" style="stroke:var(--txt,#1A1A1A)"/><text x="122" y="84" font-family="Inter Tight, Helvetica, Arial, sans-serif" font-weight="400" font-size="62" letter-spacing="14" style="fill:var(--txt,#1A1A1A)">LUMBRE</text></symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="luz"><path d="M0 -760 H3077 L1585 30 H0Z"/></clipPath>
+  <symbol id="logo" viewBox="45 -742 3777 757"><path d="M46.9 0V-727.5H200.2V-127H512.2V0Z M1006.2 -727.5H1160.1V-255.4Q1160.1 -175.8 1122.2 -116Q1084.4 -56.2 1016.5 -22.9Q948.6 10.3 858.3 10.3Q768 10.3 700.1 -22.9Q632.2 -56.2 594.6 -116Q557 -175.8 557 -255.4V-727.5H710.4V-268.1Q710.4 -226.6 728.9 -194.1Q747.5 -161.6 780.7 -143.3Q813.9 -125 858.3 -125Q903.2 -125 936.4 -143.3Q969.6 -161.6 987.9 -194.1Q1006.2 -226.6 1006.2 -268.1Z M1228.8 -727.5H1418.8L1618.9 -238.8H1627.2L1827.9 -727.5H2018.4V0H1868V-473.6H1862.1L1673.1 -3.4H1571.6L1384.1 -474.6H1378.2V0H1228.8Z M2087.1 0V-727.5H2378.1Q2458.2 -727.5 2511.9 -703.6Q2565.6 -679.7 2592.7 -637.7Q2619.8 -595.7 2619.8 -541Q2619.8 -498.5 2602.5 -466.3Q2585.2 -434.1 2555.6 -413.6Q2526.1 -393.1 2488 -384.8V-377.4Q2529.5 -375.5 2566.1 -354Q2602.7 -332.5 2625.4 -293.7Q2648.1 -254.9 2648.1 -201.2Q2648.1 -143.6 2619.6 -97.9Q2591 -52.2 2535.4 -26.1Q2479.7 0 2397.7 0ZM2240.4 -125.5H2366.4Q2430.4 -125.5 2459.9 -150.4Q2489.5 -175.3 2489.5 -216.3Q2489.5 -246.6 2475 -269.8Q2460.6 -293 2433.8 -306.2Q2406.9 -319.3 2369.8 -319.3H2240.4ZM2240.4 -422.9H2354.7Q2386.4 -422.9 2411.1 -434.1Q2435.7 -445.3 2449.9 -466.1Q2464.1 -486.8 2464.1 -515.6Q2464.1 -554.7 2436.5 -578.9Q2408.9 -603 2357.6 -603H2240.4Z M2690 0V-727.5H2976.7Q3059.2 -727.5 3117.5 -698.2Q3175.9 -668.9 3206.9 -615.5Q3237.9 -562 3237.9 -489.7Q3237.9 -417.5 3206.6 -365.2Q3175.4 -313 3116.1 -285.4Q3056.7 -257.8 2972.8 -257.8H2780.9V-381.3H2947.9Q2992.3 -381.3 3021.3 -393.6Q3050.4 -405.8 3064.8 -429.7Q3079.2 -453.6 3079.2 -489.7Q3079.2 -526.4 3064.8 -551Q3050.4 -575.7 3021.1 -588.6Q2991.8 -601.6 2947.4 -601.6H2843.4V0ZM3093.8 0 2916.6 -331.1H3082.6L3263.8 0Z M3289.1 0V-727.5H3779.3V-600.6H3442.4V-429.7H3753.9V-305.2H3442.4V-127H3780.3V0Z" style="fill:var(--sombra,#8C8C8C)"/><path d="M46.9 0V-727.5H200.2V-127H512.2V0Z M1006.2 -727.5H1160.1V-255.4Q1160.1 -175.8 1122.2 -116Q1084.4 -56.2 1016.5 -22.9Q948.6 10.3 858.3 10.3Q768 10.3 700.1 -22.9Q632.2 -56.2 594.6 -116Q557 -175.8 557 -255.4V-727.5H710.4V-268.1Q710.4 -226.6 728.9 -194.1Q747.5 -161.6 780.7 -143.3Q813.9 -125 858.3 -125Q903.2 -125 936.4 -143.3Q969.6 -161.6 987.9 -194.1Q1006.2 -226.6 1006.2 -268.1Z M1228.8 -727.5H1418.8L1618.9 -238.8H1627.2L1827.9 -727.5H2018.4V0H1868V-473.6H1862.1L1673.1 -3.4H1571.6L1384.1 -474.6H1378.2V0H1228.8Z M2087.1 0V-727.5H2378.1Q2458.2 -727.5 2511.9 -703.6Q2565.6 -679.7 2592.7 -637.7Q2619.8 -595.7 2619.8 -541Q2619.8 -498.5 2602.5 -466.3Q2585.2 -434.1 2555.6 -413.6Q2526.1 -393.1 2488 -384.8V-377.4Q2529.5 -375.5 2566.1 -354Q2602.7 -332.5 2625.4 -293.7Q2648.1 -254.9 2648.1 -201.2Q2648.1 -143.6 2619.6 -97.9Q2591 -52.2 2535.4 -26.1Q2479.7 0 2397.7 0ZM2240.4 -125.5H2366.4Q2430.4 -125.5 2459.9 -150.4Q2489.5 -175.3 2489.5 -216.3Q2489.5 -246.6 2475 -269.8Q2460.6 -293 2433.8 -306.2Q2406.9 -319.3 2369.8 -319.3H2240.4ZM2240.4 -422.9H2354.7Q2386.4 -422.9 2411.1 -434.1Q2435.7 -445.3 2449.9 -466.1Q2464.1 -486.8 2464.1 -515.6Q2464.1 -554.7 2436.5 -578.9Q2408.9 -603 2357.6 -603H2240.4Z M2690 0V-727.5H2976.7Q3059.2 -727.5 3117.5 -698.2Q3175.9 -668.9 3206.9 -615.5Q3237.9 -562 3237.9 -489.7Q3237.9 -417.5 3206.6 -365.2Q3175.4 -313 3116.1 -285.4Q3056.7 -257.8 2972.8 -257.8H2780.9V-381.3H2947.9Q2992.3 -381.3 3021.3 -393.6Q3050.4 -405.8 3064.8 -429.7Q3079.2 -453.6 3079.2 -489.7Q3079.2 -526.4 3064.8 -551Q3050.4 -575.7 3021.1 -588.6Q2991.8 -601.6 2947.4 -601.6H2843.4V0ZM3093.8 0 2916.6 -331.1H3082.6L3263.8 0Z M3289.1 0V-727.5H3779.3V-600.6H3442.4V-429.7H3753.9V-305.2H3442.4V-127H3780.3V0Z" fill="currentColor" clip-path="url(#luz)"/></symbol>
+  <symbol id="simbolo" viewBox="0 0 100 100"><path d="M0 0H100V100H0Z" style="fill:var(--sombra,#8C8C8C)"/><path d="M0 0H100V22L0 78Z" fill="currentColor"/></symbol>
+</defs></svg>
 
 <!-- 1 · Tapa -->
 <section class="page tapa">
   <div class="izq">
-    <svg style="width:62mm;color:#5E5E5E"><use href="#logo"/></svg>
+    <svg viewBox="0 0 3777 757" style="width:52mm;color:#1A1A1A"><use href="#logo"/></svg>
     <div>
-      <p class="eyebrow">Echesortu · Rosario</p>
       <h1 style="margin-top:6mm">Departamentos con la luz <em>de la tarde.</em></h1>
     </div>
-    <p style="font-size:10pt;color:var(--ceniza)">1, 2 y 3 dormitorios · Entrega estimada 2028</p>
+    <p style="font-size:10pt;color:var(--ceniza)">Echesortu, Rosario · 1, 2 y 3 dormitorios · Entrega estimada 2028</p>
   </div>
   <div class="foto"><img src="../img/fachada.jpg" alt=""></div>
   <span class="demo-note">Proyecto demo de LIS. Creative Studio · Edificio ficticio · Imágenes ilustrativas</span>
@@ -128,9 +127,8 @@
 <section class="page concepto">
   <div class="foto"><img src="../img/luz.jpg" alt=""></div>
   <div class="txt">
-    <p class="eyebrow">El edificio</p>
     <h2>Pensado para la <em>hora dorada.</em></h2>
-    <p>Lumbre es un edificio de ocho pisos en Echesortu, a tres cuadras de una plaza con árboles enormes. Lo pensamos alrededor de un momento del día: esa hora en la que el sol baja, entra de costado y vuelve todo más cálido.</p>
+    <p>Lumbre es un edificio de nueve pisos en Echesortu, a tres cuadras de una plaza con árboles enormes. Lo pensamos alrededor de un momento del día: esa hora en la que el sol baja, entra de costado y vuelve todo más cálido.</p>
     <p>Por eso cada departamento tiene su balcón al oeste, con aberturas de piso a techo, y los materiales son pocos y nobles: ladrillo, hormigón visto y madera, que con esa luz se ven todavía mejor.</p>
   </div>
   <span class="demo-note">Proyecto demo de LIS. Creative Studio</span>
@@ -138,10 +136,9 @@
 
 <!-- 3 · En números -->
 <section class="page numeros dark">
-  <p class="eyebrow">Lumbre en números</p>
   <p class="h2" style="max-width:200mm">Dieciséis casas, <em>un mismo atardecer.</em></p>
   <div class="nums">
-    <div><b>8</b><span>pisos</span></div>
+    <div><b>9</b><span>pisos</span></div>
     <div><b>16</b><span>departamentos</span></div>
     <div><b>3</b><span>tipologías</span></div>
     <div><b>2028</b><span>entrega estimada</span></div>
@@ -151,7 +148,7 @@
     <div><h3>Hormigón visto</h3><p>En losas y columnas, sin revestimientos que haya que mantener con los años.</p></div>
     <div><h3>Madera</h3><p>En pisos y carpinterías interiores, para que la casa se sienta cálida desde que entrás.</p></div>
   </div>
-  <svg class="logo-sm" style="color:#BDBDBD;--lin:#F4F4F4;--txt:#F4F4F4"><use href="#logo"/></svg>
+  <svg viewBox="0 0 3777 757" class="logo-sm" style="color:#F4F4F4;--sombra:#8C8C8C"><use href="#logo"/></svg>
   <span class="demo-note">Proyecto demo de LIS. Creative Studio</span>
 </section>
 
@@ -167,15 +164,14 @@
     </svg>
   </div>
   <div class="datos">
-    <p class="eyebrow">Tipología B</p>
-    <p class="h2">1 dormitorio</p>
+    <p class="h2">Tipo B,<br><em>1 dormitorio</em></p>
     <p class="m2">46 m² + balcón de 6 m²</p>
     <table>
       <tr><td>Superficie cubierta</td><td>46 m²</td></tr>
       <tr><td>Balcón</td><td>6 m²</td></tr>
       <tr><td>Superficie total</td><td>52 m²</td></tr>
       <tr><td>Orientación del balcón</td><td>Oeste</td></tr>
-      <tr><td>Pisos</td><td>1° al 6°</td></tr>
+      <tr><td>Pisos</td><td>1° al 7°</td></tr>
     </table>
     <p class="disp"><i></i>3 de 7 disponibles</p>
   </div>
@@ -194,15 +190,14 @@
     </svg>
   </div>
   <div class="datos">
-    <p class="eyebrow">Tipología A</p>
-    <p class="h2">2 dormitorios</p>
+    <p class="h2">Tipo A,<br><em>2 dormitorios</em></p>
     <p class="m2">68 m² + balcón de 8 m²</p>
     <table>
       <tr><td>Superficie cubierta</td><td>68 m²</td></tr>
       <tr><td>Balcón</td><td>8 m²</td></tr>
       <tr><td>Superficie total</td><td>76 m²</td></tr>
       <tr><td>Dormitorio principal</td><td>En suite</td></tr>
-      <tr><td>Pisos</td><td>1° al 6°</td></tr>
+      <tr><td>Pisos</td><td>1° al 7°</td></tr>
     </table>
     <p class="disp"><i></i>5 de 7 disponibles</p>
   </div>
@@ -221,15 +216,14 @@
     </svg>
   </div>
   <div class="datos">
-    <p class="eyebrow">PH</p>
-    <p class="h2">3 dormitorios</p>
+    <p class="h2">PH,<br><em>3 dormitorios</em></p>
     <p class="m2">112 m² + terraza de 40 m²</p>
     <table>
       <tr><td>Superficie cubierta</td><td>112 m²</td></tr>
       <tr><td>Terraza propia</td><td>40 m²</td></tr>
       <tr><td>Superficie total</td><td>152 m²</td></tr>
       <tr><td>Baños</td><td>2 completos</td></tr>
-      <tr><td>Pisos</td><td>7° y 8°</td></tr>
+      <tr><td>Pisos</td><td>8° y 9°</td></tr>
     </table>
     <p class="disp"><i></i>2 de 2 disponibles</p>
   </div>
@@ -240,7 +234,6 @@
 <section class="page amen">
   <div class="foto"><img src="../img/pileta.jpg" alt=""></div>
   <div class="txt">
-    <p class="eyebrow">Amenities</p>
     <p class="h2">Arriba de todo, <em>la terraza.</em></p>
     <ul>
       <li>Pileta <span>Terraza</span></li>
@@ -257,10 +250,9 @@
 <!-- 8 · Ubicación y avance -->
 <section class="page ubic">
   <div class="mapa">
-    <svg viewBox="0 0 400 400" style="width:150mm;height:150mm"><g stroke="#F4F4F4" stroke-width="10"><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="320" x2="400" y2="320"/><line x1="90" y1="0" x2="90" y2="400"/><line x1="210" y1="0" x2="210" y2="400"/><line x1="330" y1="0" x2="330" y2="400"/></g><rect x="235" y="225" width="150" height="160" fill="#D6D6D6"/><text x="310" y="312" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="15" fill="#1A1A1A">Plaza</text><circle cx="150" cy="140" r="22" fill="#5E5E5E"/><path d="M139 147 A11 11 0 0 1 161 147 Z" fill="#F4F4F4"/></svg>
+    <svg viewBox="0 0 400 400" style="width:150mm;height:150mm"><g stroke="#F4F4F4" stroke-width="10"><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="320" x2="400" y2="320"/><line x1="90" y1="0" x2="90" y2="400"/><line x1="210" y1="0" x2="210" y2="400"/><line x1="330" y1="0" x2="330" y2="400"/></g><rect x="235" y="225" width="150" height="160" fill="#D6D6D6"/><text x="310" y="312" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="15" fill="#1A1A1A">Plaza</text><g transform="translate(130 120)"><path d="M0 0H40V40H0Z" fill="#8C8C8C"/><path d="M0 0H40V8.8L0 31.2Z" fill="#1A1A1A"/></g></svg>
   </div>
   <div class="txt">
-    <p class="eyebrow">Ubicación</p>
     <p class="h2" style="font-size:26pt">Echesortu, <em>a tres cuadras de la plaza.</em></p>
     <ul class="cerca">
       <li>Plaza del barrio <b>3 cuadras</b></li>
@@ -268,12 +260,12 @@
       <li>Escuelas <b>5 cuadras</b></li>
       <li>Centro de Rosario <b>10 minutos</b></li>
     </ul>
-    <p class="eyebrow">Avance de obra · 38%</p>
+    <p><b>Avance de obra: 38%</b></p>
     <div class="barra"><span></span></div>
     <ul class="hitos">
       <li class="ok"><i></i>Excavación y fundaciones<span>Completo</span></li>
       <li class="ok"><i></i>Estructura hasta el 4° piso<span>Completo</span></li>
-      <li><i></i>Estructura hasta el 8° piso<span>Marzo</span></li>
+      <li><i></i>Estructura hasta el 9° piso<span>Marzo</span></li>
       <li><i></i>Terminaciones y amenities<span>2028</span></li>
       <li><i></i>Entrega de unidades<span>Dic. 2028</span></li>
     </ul>
@@ -283,7 +275,7 @@
 
 <!-- 9 · Contratapa -->
 <section class="page contra">
-  <svg style="width:70mm;color:#F4F4F4;--lin:#1A1A1A;--txt:#F4F4F4"><use href="#logo"/></svg>
+  <svg viewBox="0 0 3777 757" style="width:60mm;margin-bottom:12mm;color:#F4F4F4;--sombra:#BDBDBD"><use href="#logo"/></svg>
   <h2>Vení a ver <em>el atardecer</em> desde tu balcón.</h2>
   <p>Showroom en obra · Visitas con cita previa · Financiación en pozo</p>
   <div class="demo-box">Lumbre es un proyecto demo de <b>LIS. Creative Studio</b>: el edificio, las unidades y los datos son ficticios y las imágenes son ilustrativas. Así armaríamos el brochure de tu emprendimiento. Escribinos a hello@liscreativestudio.com o entrá a liscreativestudio.com</div>

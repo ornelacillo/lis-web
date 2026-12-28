@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suscripción para creativos · LIS. Creative Studio</title>
-  <meta name="description" content="Herramientas para ponerle precio y presupuestar, una plantilla nueva cada mes, guías de proceso y una plantilla de la tienda de regalo cada 3 meses, por un precio mensual. Cancelás cuando quieras." />
+  <meta name="description" content="Herramientas para ponerle precio y presupuestar, una plantilla nueva cada mes, guías de proceso, un encuentro en vivo y una plantilla de la tienda de regalo cada 3 meses, por un precio mensual. Cancelás cuando quieras." />
   <link rel="canonical" href="https://liscreativestudio.com/suscripcion" />
   <script src="/nav.js?v=20261218" defer></script>
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="Suscripción para creativos · LIS. Creative Studio" />
-  <meta property="og:description" content="Herramientas para tu estudio, una plantilla nueva cada mes, guías y una plantilla de regalo cada 3 meses." />
+  <meta property="og:description" content="Herramientas para tu estudio, una plantilla nueva cada mes, guías, y un encuentro en vivo y una plantilla de regalo cada 3 meses." />
   <meta property="og:url" content="https://liscreativestudio.com/suscripcion" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
@@ -131,6 +131,12 @@
     .card.ink .sticker, .card.cream .sticker { background: var(--orange); }
     .card ul { margin-top: 22px; list-style: none; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.7; }
     .card ul li::before { content: '— '; }
+    /* Encuentros en vivo: tarjeta a todo el ancho con las fechas del año */
+    .card.wide { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); align-items: end; }
+    .fechas { list-style: none; }
+    .fechas li { padding: 18px 0; border-top: 1.5px solid currentColor; }
+    .fechas b { display: block; font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.1; }
+    .fechas span { display: block; margin-top: 6px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; }
     .plan { padding: clamp(64px, 9vw, 120px) var(--gutter); background: var(--orange); color: var(--ink); text-align: center; }
     .plan .price { font-size: clamp(56px, 11vw, 180px); margin-top: 18px; }
     .plan .price .t { font-weight: 150; }
@@ -161,6 +167,7 @@
     @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
       .card { min-height: 0; }
+      .card.wide { grid-template-columns: minmax(0, 1fr); }
       .cover .sticker { position: static; margin-bottom: 28px; }
       .cover { display: flex; flex-direction: column; }
       .cover .sticker { order: -1; align-self: flex-start; }
@@ -179,21 +186,21 @@
     <span class="sticker">todo junto, <span class="s">por mes</span></span>
     <div class="reveal">
       <h1 class="d"><span class="t">Suscripción</span><span class="row2"><span class="par" aria-hidden="true">(</span>para creativos<span class="par" aria-hidden="true">)</span></span><span class="s">para ordenar tu estudio mes a mes</span></h1>
-      <p class="lead">Las herramientas que uso para ponerle precio, presupuestar y seguir a mis clientes, una plantilla nueva cada mes, las guías de cómo trabajo y una plantilla de la tienda de regalo cada 3 meses, todo por un precio mensual.</p>
+      <p class="lead">Las herramientas que uso para ponerle precio, presupuestar y seguir a mis clientes, una plantilla nueva cada mes, las guías de cómo trabajo y, cada 3 meses, un encuentro en vivo y una plantilla de la tienda de regalo, todo por un precio mensual.</p>
       <p class="aviso">Se cobra por Mercado Pago y cancelás cuando quieras, desde tu propia cuenta. Seguís entrando hasta el final del mes que ya pagaste.</p>
     </div>
   </header>
 
   <div class="band" aria-hidden="true" data-nav-theme="light">
     <div class="track">
-      <span>Herramientas</span><span>Plantilla <i>nueva cada mes</i></span><span>Guías</span><span>Regalo <i>cada 3 meses</i></span><span>Cancelás cuando quieras</span>
-      <span>Herramientas</span><span>Plantilla <i>nueva cada mes</i></span><span>Guías</span><span>Regalo <i>cada 3 meses</i></span><span>Cancelás cuando quieras</span>
+      <span>Herramientas</span><span>Plantilla <i>nueva cada mes</i></span><span>Guías</span><span>En vivo <i>cada 3 meses</i></span><span>Regalo <i>cada 3 meses</i></span><span>Cancelás cuando quieras</span>
+      <span>Herramientas</span><span>Plantilla <i>nueva cada mes</i></span><span>Guías</span><span>En vivo <i>cada 3 meses</i></span><span>Regalo <i>cada 3 meses</i></span><span>Cancelás cuando quieras</span>
     </div>
   </div>
 
   <!-- Qué incluye -->
   <main class="tools" data-nav-theme="dark">
-    <p class="intro reveal">Cuatro cosas, en un área de socias con tu mail y tu clave.</p>
+    <p class="intro reveal">Cinco cosas, en un área de socias con tu mail y tu clave.</p>
     <div class="grid">
       <article class="card blue reveal">
         <span class="sticker">andan <span class="s">mientras sos socia</span></span>
@@ -227,6 +234,20 @@
         <span class="cat">cada 3 meses</span>
         <p>Cada 3 meses seguidos de suscripción elegís una plantilla de la tienda de regalo, y esa sí es tuya para siempre aunque después canceles.</p>
       </article>
+      <article class="card blue wide reveal">
+        <div>
+          <span class="num">05</span>
+          <h2 class="d">En <span class="t">vivo</span></h2>
+          <span class="cat">cada 3 meses</span>
+          <p>Una hora por Zoom con quienes están en la suscripción: te muestro un tema con proyectos reales y después respondo preguntas. Si no llegás, la grabación queda en el área.</p>
+        </div>
+        <ol class="fechas">
+          <li><b>18 de marzo</b><span>Cómo presentar para que no te pidan tantos cambios</span></li>
+          <li><b>10 de junio</b><span>Cuánto cobrar, con la calculadora y casos de quienes participen</span></li>
+          <li><b>16 de septiembre</b><span>Reviso presentaciones en vivo</span></li>
+          <li><b>18 de noviembre</b><span>Cómo cerrar el año y llenar marzo</span></li>
+        </ol>
+      </article>
     </div>
   </main>
 
@@ -247,7 +268,9 @@
   <section class="faq" data-nav-theme="dark">
     <h2 class="d reveal"><span class="t">Preguntas</span> <span class="s">frecuentes</span></h2>
     <details><summary>¿Cómo cancelo?</summary><p>Desde tu Mercado Pago: Suscripciones → LIS. Creative Studio → Cancelar. No tenés que escribirme ni dar explicaciones. Seguís entrando hasta el final del mes que ya pagaste.</p></details>
-    <details><summary>¿Qué pasa si cancelo?</summary><p>Las plantillas que elegiste de regalo son tuyas y quedan. Lo que deja de estar es el área de socias: las herramientas, la plantilla de cada mes y las guías.</p></details>
+    <details><summary>¿Qué pasa si cancelo?</summary><p>Las plantillas que elegiste de regalo son tuyas y quedan. Lo que deja de estar es el área de socias: las herramientas, la plantilla de cada mes, las guías y los encuentros con sus grabaciones.</p></details>
+    <details><summary>¿Qué pasa si me pierdo un encuentro en vivo?</summary><p>Queda grabado y lo ves cuando puedas, desde el área de socias. Si tenés una pregunta, me la mandás antes por mail y la respondo en el encuentro.</p></details>
+    <details><summary>¿Tengo que estar al día con todo?</summary><p>No, porque no es un curso ni tiene un orden. Entrás cuando necesitás algo: a lo mejor un mes usás solo el cotizador y otro la plantilla nueva.</p></details>
     <details><summary>¿Necesito Canva pago?</summary><p>No. La plantilla de cada mes funciona con la cuenta gratis de Canva, y las herramientas se usan directo desde el área, sin instalar nada.</p></details>
     <details><summary>¿Y la tienda?</summary><p>La tienda sigue abierta para todas. Si sos socia no pagás nada de más: cada 3 meses seguidos elegís una plantilla de la tienda de regalo desde el área, y te queda para siempre.</p></details>
     <details><summary>¿Puedo pagar desde otro país?</summary><p>Por ahora el cobro es en pesos con Mercado Pago Argentina. Si estás afuera, escribime a hello@liscreativestudio.com y lo vemos.</p></details>

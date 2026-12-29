@@ -71,15 +71,16 @@ const PRODUCTOS = {
     volver: "/tienda#plantillas",
     hasta: "2026-12-01T03:00:00Z",
   },
-  // Taller en vivo "Presentá para que te digan que sí" (18/12/2026): preventa $34.900 hasta el 31/1, después $54.900.
-  // Se cierra cuando empieza el primer encuentro (martes 9/2, 19 h de Argentina). Incluye las tres plantillas de presentación.
-  "taller-presentaciones": {
-    title: "Taller Presentá para que te digan que sí · LIS. Creative Studio",
-    unit_price: 34900,
-    despues: { desde: "2027-02-01T03:00:00Z", unit_price: 54900 },
-    gracias: "/taller-presentaciones-reserva-7d2e9b4a1c",
-    volver: "/taller-presentaciones#anotarme",
-    hasta: "2027-02-09T22:00:00Z",
+  // Curso en vivo "Presentá para que te digan que sí" (28/12/2026, reemplaza al taller de febrero): abre el 1/3/2027,
+  // lanzamiento $59.900 (primera edición) hasta el 31/3 y después $119.900. Se cierra cuando empieza la primera clase (jueves 8/4, 19 h de Argentina).
+  "curso-presentaciones": {
+    title: "Curso Presentá para que te digan que sí · LIS. Creative Studio",
+    unit_price: 59900,
+    despues: { desde: "2027-04-01T03:00:00Z", unit_price: 119900 },
+    gracias: "/curso-presentaciones-reserva-5b8f2c6d9e",
+    volver: "/curso-presentaciones#anotarme",
+    desde: "2027-03-01T03:00:00Z",
+    hasta: "2027-04-08T22:00:00Z",
   },
   // Masterclass 01: en pausa desde el 11/11/2026 (vuelve en 2027). Sin producto, el link viejo lleva a /tienda.
 };
@@ -112,7 +113,7 @@ export default async function handler(req, res) {
   if (!prod) return redirect(`${SITIO}/tienda`);
   if (prod.hasta && Date.now() > Date.parse(prod.hasta)) return redirect(`${SITIO}${prod.volver || "/tienda#plantillas"}`);
   const precio = prod.despues && Date.now() >= Date.parse(prod.despues.desde) ? prod.despues.unit_price : prod.unit_price;
-  if (prod.desde && Date.now() < Date.parse(prod.desde)) return redirect(`${SITIO}/tienda#plantillas`);
+  if (prod.desde && Date.now() < Date.parse(prod.desde)) return redirect(`${SITIO}${prod.volver || "/tienda#plantillas"}`);
   const token = process.env.MP_ACCESS_TOKEN;
   if (!token) return redirect(respaldo);
 

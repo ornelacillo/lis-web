@@ -374,7 +374,7 @@
         { label: 'portfolio', href: '/#portfolio' },
         { label: 'tienda',    href: '/tienda' },
         { label: 'suscripción', href: '/suscripcion' }, // reemplaza a programa (18/12/2026)
-        { label: 'freebies',  href: 'https://ornelacillo.gumroad.com', ext: true }, // los gratis están en Gumroad (7/11/2026)
+        { label: 'freebies',  href: '/freebies' }, // a la página propia, que tiene el formulario de Planta Libre (29/12/2026)
         { label: 'blog',      href: '/blog' },
         { label: 'newsletter', href: '/freebies#newsletter', cta: true }, // portada sin servicios desde el 18/11/2026
       ],

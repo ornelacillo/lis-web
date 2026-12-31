@@ -390,19 +390,23 @@ const CSS = `
 #recorrido svg{pointer-events:auto;cursor:pointer;height:min(30vh,250px);width:auto;flex:none;fill:none;stroke:#fff;overflow:visible;touch-action:manipulation}
 #recorrido .ayuda{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;text-align:center;font:300 clamp(1.5rem,2.3vw,2.2rem)/1.2 var(--tit);letter-spacing:-.025em;text-wrap:balance;padding:18px 26px;border-radius:5px;background:rgba(18,18,18,.72);pointer-events:none;transition:opacity .7s}
 #recorrido .ayuda.no{opacity:0}
-@media(max-width:900px){#recorrido .abajo{gap:18px}#recorrido svg{height:118px;margin-bottom:22px}#recorrido .meses{gap:12px}#recorrido .meses button{font-size:16px}#recorrido::after{height:300px;background:linear-gradient(transparent,rgba(12,12,12,.82))}#recorrido .hora{min-width:0;flex:1}}
+#recorrido .pasos-piso{position:absolute;z-index:2;left:50%;bottom:6px;width:250px;height:250px;margin-left:-125px;perspective:620px;pointer-events:none;transition:opacity .35s;opacity:0}#recorrido .pasos-piso.si{opacity:1}
+#recorrido .pasos-piso>div{position:absolute;inset:0;transform:rotateX(52deg);transform-style:preserve-3d}
+#recorrido .pasos-piso button{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:0;visibility:hidden}#recorrido .pasos-piso.si button{pointer-events:auto;visibility:visible}
+#recorrido .pasos-piso button svg{width:100%;height:100%;margin:0;pointer-events:none;stroke:rgba(18,18,18,.55);stroke-width:2.5;stroke-linejoin:round;fill:#fff;fill-opacity:.9;transition:fill-opacity .2s}#recorrido .pasos-piso button:hover svg{fill-opacity:1}
+@media(max-width:900px){#recorrido .abajo{gap:18px}#recorrido svg{height:118px;margin-bottom:22px}#recorrido .meses{gap:12px}#recorrido .meses button{font-size:16px}#recorrido .pasos-piso{bottom:124px}#recorrido::after{height:300px;background:linear-gradient(transparent,rgba(12,12,12,.82))}#recorrido .hora{min-width:0;flex:1}}
 `;
 let D = null, G = null, api = null;
 function abrir(op) { // { u, arriba, P, balcon, sol, hhmm, hora, mes, alCambiar, alSalir }
   if (!D) {
     const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); D = document.createElement('dialog'); D.id = 'recorrido';
-    D.innerHTML = `<canvas tabindex="0"></canvas><div class="arriba"><h2></h2><button type="button" class="btn linea">Salir</button></div><p class="ayuda">Arrastrá para mirar y&nbsp;tocá el piso para&nbsp;caminar</p><div class="abajo"><div class="hora"><output></output><input type="range" min="13" max="20.5" step="0.05" aria-label="Hora del día"><div class="meses">${['junio', 'marzo', 'diciembre'].map(m => `<button type="button" data-m="${m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div></div><svg role="img"></svg></div>`;
+    D.innerHTML = `<canvas tabindex="0"></canvas><div class="arriba"><h2></h2><button type="button" class="btn linea">Salir</button></div><p class="ayuda">Arrastrá para mirar y&nbsp;tocá las flechas o el piso para&nbsp;caminar</p><div class="pasos-piso"><div></div></div><div class="abajo"><div class="hora"><output></output><input type="range" min="13" max="20.5" step="0.05" aria-label="Hora del día"><div class="meses">${['junio', 'marzo', 'diciembre'].map(m => `<button type="button" data-m="${m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div></div><svg role="img"></svg></div>`;
     document.body.append(D); try { G = Motor(D.querySelector('canvas')); } catch (x) { console.error(x); G = null; } if (!G) { D.remove(); D = null; return false; } api = Recorrido(D, G);
   }
   api.empezar(op); return true;
 }
 function Recorrido(D, G) {
-  const q = s => D.querySelector(s), cv = q('canvas'), out = q('output'), rango = q('input'), svg = q('svg'), ayuda = q('.ayuda'), e = G.e, movil = matchMedia('(pointer: coarse)').matches; let op, esc, vivo = false, camino = [], teclas = new Set(), mueve = false, tA = 0, lento = 0, cuadros = 0, vel = 0, gx = 0, ax = 0, grilla, liviana = 1, nitida = 1, reposo = 0;
+  const q = s => D.querySelector(s), cv = q('canvas'), out = q('output'), rango = q('input'), svg = q('.abajo svg'), pasos = q('.pasos-piso'), disco = q('.pasos-piso>div'), ayuda = q('.ayuda'), e = G.e, movil = matchMedia('(pointer: coarse)').matches; let op, esc, vivo = false, camino = [], teclas = new Set(), mueve = false, tA = 0, lento = 0, cuadros = 0, vel = 0, gx = 0, ax = 0, grilla, liviana = 1, nitida = 1, reposo = 0;
   const PASO = .1, HOLG = .2;
   function armarGrilla() {
     const nx = Math.ceil(esc.W / PASO), nz = Math.ceil(esc.zf / PASO), g = new Uint8Array(nx * nz), [b0, b1] = esc.balcon;
@@ -414,12 +418,55 @@ function Recorrido(D, G) {
   const libre = (x, z) => { const i = Math.floor(x / PASO), j = Math.floor(z / PASO); return i >= 0 && j >= 0 && i < grilla.nx && j < grilla.nz && !grilla.g[j * grilla.nx + i]; };
   function cerca(x, z) { let m = 0, d = 1e9; const { nx, nz, g } = grilla; for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (!g[j * nx + i]) { const k = ((i + .5) * PASO - x) ** 2 + ((j + .5) * PASO - z) ** 2; if (k < d) { d = k; m = j * nx + i; } } return m; }
   const recta = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .04); for (let i = 0; i <= n; i++) if (!libre(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n))) return false; return true; };
-  function ir(x, z) {
-    const { nx, g } = grilla, fin = cerca(x, z), ini = cerca(e.ojo[0], e.ojo[2]), de = new Int32Array(g.length).fill(-1), c = new Float32Array(g.length).fill(1e9), ab = [ini], P = k => [(k % nx + .5) * PASO, (Math.floor(k / nx) + .5) * PASO], h = k => Math.hypot(k % nx - fin % nx, Math.floor(k / nx) - Math.floor(fin / nx)); c[ini] = 0;
+  function ruta(ox, oz, x, z) {
+    const { nx, g } = grilla, fin = cerca(x, z), ini = cerca(ox, oz), de = new Int32Array(g.length).fill(-1), c = new Float32Array(g.length).fill(1e9), ab = [ini], P = k => [(k % nx + .5) * PASO, (Math.floor(k / nx) + .5) * PASO], h = k => Math.hypot(k % nx - fin % nx, Math.floor(k / nx) - Math.floor(fin / nx)); c[ini] = 0;
     while (ab.length) { let m = 0; for (let i = 1; i < ab.length; i++) if (c[ab[i]] + h(ab[i]) < c[ab[m]] + h(ab[m])) m = i; const k = ab.splice(m, 1)[0]; if (k === fin) break; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const n = k + di + dj * nx; if (n < 0 || n >= g.length || g[n]) continue; if (di && dj && (g[k + di] || g[k + dj * nx])) continue; const v = c[k] + Math.hypot(di, dj); if (v < c[n] - 1e-4) { if (c[n] > 1e8) ab.push(n); c[n] = v; de[n] = k; } } }
     const r = []; for (let k = fin; k >= 0; k = de[k]) r.unshift(P(k)); if (libre(x, z)) r[r.length - 1] = [x, z];
-    const s = []; let a = [e.ojo[0], e.ojo[2]], i = 0; while (i < r.length) { let j = r.length - 1; while (j > i && !recta(a, r[j])) j--; a = r[j]; s.push(a); i = j + 1; } camino = s; e.marca = [s[s.length - 1][0], s[s.length - 1][1], 1]; despierta();
+    const s = []; let a = [ox, oz], i = 0; while (i < r.length) { let j = r.length - 1; while (j > i && !recta(a, r[j])) j--; a = r[j]; s.push(a); i = j + 1; } return s;
   }
+  function ir(x, z) { const s = ruta(e.ojo[0], e.ojo[2], x, z); camino = s; e.marca = [s[s.length - 1][0], s[s.length - 1][1], 1]; ponerPasos(false); despierta(); }
+  /* flechas en el piso: puntos de paso repartidos por el departamento, siempre conectados entre sí */
+  const lejos = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); let nodos = [];
+  function armarNodos() {
+    const { nx, nz, g } = grilla, d = new Int16Array(g.length).fill(-1); let ola = []; for (let k = 0; k < g.length; k++) if (g[k]) { d[k] = 0; ola.push(k); }
+    while (ola.length) { const o = []; for (const k of ola) for (const m of [k % nx ? k - 1 : -1, k % nx < nx - 1 ? k + 1 : -1, k - nx, k + nx]) if (m >= 0 && m < g.length && d[m] < 0) { d[m] = d[k] + 1; o.push(m); } ola = o; }
+    const c = []; for (let k = 0; k < g.length; k++) if (d[k] >= 2) c.push(k); c.sort((a, b) => d[b] - d[a] || a - b); nodos = [];
+    for (const k of c) { const p = [(k % nx + .5) * PASO, (Math.floor(k / nx) + .5) * PASO]; if (!nodos.some(n => lejos(n, p) < 1.35 && recta(n, p))) nodos.push(p); }
+    for (let v = 0; v < 40; v++) {
+      const gr = nodos.map((_, i) => i), raiz = i => gr[i] === i ? i : gr[i] = raiz(gr[i]), cruza = [];
+      for (let i = 0; i < nodos.length; i++) for (let j = 0; j < i; j++) { const l = lejos(nodos[i], nodos[j]); if (l < 3 && recta(nodos[i], nodos[j])) gr[raiz(i)] = raiz(j); }
+      for (let i = 0; i < nodos.length; i++) for (let j = 0; j < i; j++) if (raiz(i) !== raiz(j)) cruza.push([lejos(nodos[i], nodos[j]), i, j]); if (!cruza.length) break;
+      let m = null; for (const [, i, j] of cruza.sort((a, b) => a[0] - b[0]).slice(0, 5)) { const r = [nodos[i], ...ruta(...nodos[i], ...nodos[j])]; let l = 0; for (let k = 1; k < r.length; k++) l += lejos(r[k], r[k - 1]); if (!m || l < m.l) m = { l, r }; }
+      for (let k = 1; k < m.r.length; k++) { const a = m.r[k - 1], b = m.r[k], n = Math.ceil(lejos(a, b) / 2.4); for (let i = 1; i <= n; i++) { const p = [lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n)]; if (!nodos.some(o => lejos(o, p) < .05)) nodos.push(p); } }
+    }
+  }
+  function salidas(x, z) { // saca una flecha solo si otra, en la misma dirección, ya acerca a ese lugar
+    const o = [x, z], dif = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b)), c = nodos.map(n => ({ n, l: lejos(n, o), g: Math.atan2(n[0] - x, n[1] - z) })).filter(k => k.l > .2 && k.l < 3.4 && recta(o, k.n)).sort((a, b) => a.l - b.l), r = [];
+    const cubre = (m, k) => { const l = lejos(m.n, k.n); return l < .2 || (l < k.l - .1 && Math.abs(dif(m.g, k.g)) < 1.15 && recta(m.n, k.n)); };
+    for (const k of c) if (k.l > .7 && !r.some(m => cubre(m, k))) r.push(k); for (const k of c) if (k.l <= .7 && !r.some(m => lejos(m.n, k.n) < 3.3 && recta(m.n, k.n))) r.push(k);
+    if (!r.length) { const n = nodos.filter(n => lejos(n, o) > .2).sort((a, b) => lejos(a, o) - lejos(b, o))[0]; if (n) { const p = ruta(x, z, ...n)[0]; r.push({ n, l: 1, g: Math.atan2(p[0] - x, p[1] - z) }); } }
+    const aca = nodos.find(n => lejos(n, o) < .15), extra = aca && vueltas.get(aca); if (extra && !r.some(k => k.n === extra)) { const p = ruta(x, z, ...extra)[0]; r.push({ n: extra, l: 1, g: Math.atan2(p[0] - x, p[1] - z) }); }
+    for (const k of r) k.v = k.g; for (let v = 0; v < 30; v++) for (const a of r) for (const b of r) if (a !== b) { const d = dif(a.v, b.v), s = d < 0 || (d === 0 && r.indexOf(a) < r.indexOf(b)) ? -1 : 1, m = 1.02 - Math.abs(d); if (m > 0) { a.v += s * m / 2; b.v -= s * m / 2; } }
+    return r;
+  }
+  /* si de algún punto no se puede volver, le suma la flecha de regreso */
+  let vueltas = new Map();
+  function asegurarVuelta() {
+    vueltas = new Map(); const padre = new Map(), ini = salidas(esc.inicio[0], esc.inicio[1]).map(k => k.n), cola = [...ini]; for (const n of ini) padre.set(n, null);
+    while (cola.length) { const n = cola.shift(); for (const k of salidas(...n)) if (!padre.has(k.n)) { padre.set(k.n, n); cola.push(k.n); } }
+    const raiz = ini[0]; for (let v = 0; v < 60; v++) {
+      const sal = new Map([...padre.keys()].map(n => [n, salidas(...n).map(k => k.n)])), llega = new Set([raiz]); for (let c = true; c;) { c = false; for (const [n, s] of sal) if (!llega.has(n) && s.some(m => llega.has(m))) { llega.add(n); c = true; } }
+      const mal = [...padre.keys()].find(n => !llega.has(n)); if (!mal) break; let n = mal; while (padre.get(n) && !llega.has(padre.get(n))) n = padre.get(n); vueltas.set(n, padre.get(n) || raiz);
+    }
+  }
+  let flechas = [], hayPasos = false;
+  const gira = g => Math.atan2(Math.sin(g - e.giro), Math.cos(g - e.giro));
+  function ponerPasos(si) {
+    if (si === hayPasos) return; hayPasos = si; pasos.classList.toggle('si', si); if (!si) return;
+    flechas = salidas(e.ojo[0], e.ojo[2]); disco.innerHTML = flechas.map(() => '<button type="button"><svg viewBox="0 0 84 76" aria-hidden="true"><path d="M42 14L72 44V62L42 34L12 62V44Z"/></svg></button>').join('');
+    [...disco.children].forEach((b, i) => b.addEventListener('click', () => { const f = flechas[i], atras = Math.abs(gira(f.g)) > 2.36; vel = 0; ir(...f.n); if (atras) camino.mira = false; sacaAyuda(); cv.focus({ preventScroll: true }); })); girarPasos();
+  }
+  function girarPasos() { [...disco.children].forEach((b, i) => { const g = gira(flechas[i].v), l = Math.abs(g); b.style.transform = `rotate(${(-g * 180 / Math.PI).toFixed(1)}deg) translateY(-86px)`; b.setAttribute('aria-label', 'Caminar hacia ' + (l < .79 ? 'adelante' : l > 2.36 ? 'atrás' : g > 0 ? 'la izquierda' : 'la derecha')); }); }
   function rayo(ev) {
     const r = cv.getBoundingClientRect(), t = G.campo(), a = r.width / r.height, nx = (ev.clientX - r.left) / r.width * 2 - 1, ny = 1 - (ev.clientY - r.top) / r.height * 2, { d, x, y } = G.base(), v = uni([0, 1, 2].map(i => d[i] + x[i] * nx * a / t + y[i] * ny / t)), o = e.ojo; let m = v[1] < -.01 ? -o[1] / v[1] : 30, piso = v[1] < -.01;
     for (const c of esc.cajas) { let p = 0, s = 1e9; for (let i = 0; i < 3; i++) { const g = (c.a[i] - o[i]) / v[i], h = (c.b[i] - o[i]) / v[i]; p = Math.max(p, Math.min(g, h)); s = Math.min(s, Math.max(g, h)); } if (p > 0 && p < s && p < m - .01) { m = p; piso = false; } }
@@ -460,6 +507,7 @@ function Recorrido(D, G) {
       const g = (teclas.has('izq') ? 1 : 0) - (teclas.has('der') ? 1 : 0), f = (teclas.has('w') ? 1 : 0) - (teclas.has('s') ? 1 : 0), l = (teclas.has('a') ? 1 : 0) - (teclas.has('d') ? 1 : 0); e.giro += g * dt * 1.5; vel = Math.min(vel + dt * 5, 1.6);
       const mx = (Math.sin(e.giro) * f + Math.cos(e.giro) * l) * vel * dt, mz = (Math.cos(e.giro) * f - Math.sin(e.giro) * l) * vel * dt; if (libre(o[0] + mx, o[2])) o[0] += mx; if (libre(o[0], o[2] + mz)) o[2] += mz; mov = true;
     } else vel = 0;
+    ponerPasos(!camino.length && !teclas.size); if (hayPasos) girarPasos();
     const g = svg.querySelector('g'); if (g) g.setAttribute('transform', `translate(${o[0].toFixed(3)} ${o[2].toFixed(3)}) rotate(${(-e.giro * 180 / Math.PI).toFixed(1)})`);
     if (e.paso > 10 && e.entra < 1) e.entra = Math.min(1, e.entra + dt * 1.1);
     // si la compu o el celular no llegan, baja un poco la resolución
@@ -471,9 +519,9 @@ function Recorrido(D, G) {
   q('.arriba button').addEventListener('click', () => salir()); D.addEventListener('cancel', ev => { ev.preventDefault(); salir(); });
   function salir() { if (!vivo) return; D.classList.remove('va'); op.alSalir(+rango.value, mes); setTimeout(() => { vivo = false; D.close(); document.documentElement.style.overflow = ''; }, 600); }
   return { empezar(o) {
-    op = o; mes = o.mes; rango.value = o.hora; q('h2').textContent = o.u.nombre; cv.setAttribute('aria-label', `Interior de ${o.u.nombre} en 3D. Con las flechas caminás y girás.`); ayuda.classList.remove('no'); esc = Escena(o.u, o.arriba, o.P, movil ? .06 : .045); armarGrilla();
+    op = o; mes = o.mes; rango.value = o.hora; q('h2').textContent = o.u.nombre; cv.setAttribute('aria-label', `Interior de ${o.u.nombre} en 3D. Con las flechas caminás y girás.`); ayuda.classList.remove('no'); esc = Escena(o.u, o.arriba, o.P, movil ? .06 : .045); armarGrilla(); armarNodos(); asegurarVuelta(); hayPasos = false; pasos.classList.remove('si');
     nitida = Math.min(devicePixelRatio || 1, movil ? 1.6 : 1.5); liviana = Math.min(liviana, nitida); e.escala = liviana; e.ojo = [esc.inicio[0], 1.52, esc.inicio[1]]; e.giro = esc.inicio[2]; e.alza = esc.inicio[3]; e.entra = 0; e.marca = [0, 0, 0]; camino = []; teclas.clear(); cuadros = 0; lento = 0; a = null; gx = ax = 0; G.cargar(esc); mapa(); vivo = true; document.documentElement.style.overflow = 'hidden'; D.showModal(); cv.focus({ preventScroll: true }); requestAnimationFrame(() => D.classList.add('va')); sol(); despierta();
-  }, ver: { e, G, ir, libre: (x, z) => libre(x, z), get esc() { return esc; }, get grilla() { return grilla; }, despierta } };
+  }, ver: { e, G, ir, salidas, get nodos() { return nodos; }, libre: (x, z) => libre(x, z), get esc() { return esc; }, get grilla() { return grilla; }, despierta } };
 }
 return { abrir, get ver() { return api && api.ver; } };
 })();

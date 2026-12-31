@@ -328,7 +328,7 @@ $$('[data-mes]').forEach(b => b.addEventListener('click', () => ponerMes(b.datas
 
 /* ---------- Entrar al departamento: la maqueta se acerca a la ventana y se abre el recorrido ---------- */
 const entrar = $('#u-entrar'); let guion = null;
-const cargarGuion = () => guion = guion || new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/demo/lumbre/v2-interior.js'; s.onload = ok; s.onerror = () => { guion = null; s.remove(); no(); }; document.head.append(s); });
+const cargarGuion = () => guion = guion || new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/demo/lumbre/v2-interior.js?v=2'; s.onload = ok; s.onerror = () => { guion = null; s.remove(); no(); }; document.head.append(s); });
 function acercar(a, ms) { if (!mU) return Promise.resolve(); const de = { mira: [...mU.e.mira], dist: mU.e.dist, giro: mU.e.giro }; if (quieto) ms = 1; return new Promise(ok => { let t0; const p = t => { t0 = t0 || t; const k = clamp((t - t0) / ms, 0, 1), s = k * k * (3 - 2 * k); mU.poner({ mira: de.mira.map((v, i) => v + (a.mira[i] - v) * s), dist: de.dist * Math.pow(a.dist / de.dist, s), giro: de.giro + (a.giro - de.giro) * s }); k < 1 ? requestAnimationFrame(p) : ok(); }; requestAnimationFrame(p); }); }
 if (!window.WebGL2RenderingContext) entrar.hidden = true;
 entrar.addEventListener('pointerenter', () => cargarGuion().catch(() => {}));

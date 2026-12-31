@@ -208,6 +208,8 @@
     }
     .mobile-logo-light a { color: rgba(255,255,255,0.9); }
     .mobile-logo-dark  a { color: rgba(17,17,17,0.9); }
+    /* el logo es una imagen: negro sobre fondo claro, blanco sobre fondo oscuro */
+    #lis-nav-mobile-logo.mobile-logo-dark img { filter: brightness(0) !important; }
 
     /* ── mobile overlay ── */
     #lis-nav-overlay {

@@ -12,300 +12,225 @@
 <meta property="og:image" content="https://liscreativestudio.com/demo/lumbre/img/fachada.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --carbon:#1A1A1A; --hueso:#F4F4F4; --brasa:#5E5E5E; --ambar:#BDBDBD; --ceniza:#8C8C8C; --linea:#E2E2E2;
-    --serif:'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --sans:'Inter', 'Helvetica Neue', Arial, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--hueso);color:var(--carbon);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  .demo a,footer a{font-weight:600}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+:root{--negro:#1A1A1A;--grafito:#5E5E5E;--hormigon:#8C8C8C;--niebla:#BDBDBD;--tiza:#F4F4F4;--aire:clamp(20px,3.4vw,56px);--tit:'Inter Tight','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--tiza);color:var(--negro);font:400 18px/1.6 'Inter','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg,canvas{display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2{font-family:var(--tit);font-weight:500;text-transform:uppercase;letter-spacing:-.035em;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(2.5rem,6.2vw,6.4rem)}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-weight:600;font-size:16px;border-radius:2px;background:var(--negro);color:var(--tiza);transition:background .2s,color .2s}
+.btn:hover{background:var(--grafito)}.btn.inv{background:var(--tiza);color:var(--negro)}.btn.inv:hover{background:var(--niebla)}
+.btn.linea{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.linea:hover{background:var(--tiza);color:var(--negro)}
 
-  /* Aviso de demo */
-  .demo{background:var(--carbon);color:var(--hueso);font-size:16px;line-height:1.5;padding:12px 20px;text-align:center}
-  .demo strong{color:var(--ambar);font-weight:600}
-  .demo a{color:var(--hueso)}
+.aviso{background:var(--negro);color:var(--niebla);font-size:16px;line-height:1.4;padding:11px var(--aire);text-align:center}.aviso a{color:var(--tiza);font-weight:600}
+nav{position:sticky;top:0;z-index:30;height:76px;margin-bottom:-76px;padding:0 var(--aire);display:flex;align-items:center;gap:32px;transition:color .3s,background .3s;background:var(--tiza)}
+nav[data-t=oscuro]{color:var(--tiza);background:var(--negro)}nav[data-t=medio]{background:#DEDEDE}nav.sobre{background:none}
+nav .chico{width:118px;opacity:1;transition:opacity .3s}nav.sobre .chico{opacity:0}
+nav div{display:flex;gap:28px;margin-left:auto;font-weight:500;font-size:16px}nav div a:hover{opacity:.6}
+nav .btn{min-height:46px;padding:0 20px}nav[data-t=oscuro] .btn{background:var(--tiza);color:var(--negro)}
 
-  /* Nav */
-  nav{position:sticky;top:0;z-index:20;background:rgba(244,244,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-  .logo svg{height:24px;width:120px}
-  .links{display:flex;gap:28px;font-size:16px;font-weight:500}
-  .links a{text-decoration:none}
-  .links a:hover{color:var(--brasa)}
-  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--brasa);color:var(--hueso);text-decoration:none;font-weight:600;font-size:16px;padding:14px 24px;border-radius:2px;border:1px solid var(--brasa);transition:background .2s,color .2s}
-  .btn:hover{background:var(--carbon);border-color:var(--carbon)}
-  .btn.ghost{background:transparent;color:var(--carbon);border-color:var(--carbon)}
-  .btn.ghost:hover{background:var(--carbon);color:var(--hueso)}
+.portada{height:230vh;background:var(--fondo,#E4E4E4);color:var(--negro);--fondo:#E4E4E4}.portada.noche{color:var(--tiza)}
+.escena{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;overflow:hidden}
+.palabra{position:absolute;left:var(--aire);right:var(--aire);top:92px}
+.palabra svg{width:100%;height:auto;overflow:visible}
+#maqueta{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.portada-texto{position:absolute;left:var(--aire);right:var(--aire);bottom:clamp(24px,4.5vh,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;pointer-events:none;transition:color .3s}
+.portada-texto>*{pointer-events:auto}
+.portada h1{font-size:clamp(2.1rem,3.7vw,3.9rem);max-width:9.5em}
+.portada-texto p{max-width:25em;margin-top:18px}
+.dial{width:min(340px,30vw)}
+.reloj{font-family:var(--tit);font-weight:300;font-size:clamp(3.4rem,6vw,6rem);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:ew-resize;color:inherit;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:currentColor}input[type=range]::-moz-range-track{height:2px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border:0;border-radius:0;background:linear-gradient(154deg,currentColor 50%,var(--hormigon) 50.5%)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:0;background:linear-gradient(154deg,currentColor 50%,var(--hormigon) 50.5%)}
+.btn,#lista button{border-radius:5px}
+.entera{height:100vh;height:100svh;margin-top:clamp(140px,17vw,260px)}
+#u-foto{margin-top:48px;aspect-ratio:3/2;overflow:hidden;background:#1d1d1d}#u-foto img{width:100%;height:100%;object-fit:cover;transition:opacity .7s}
+#u-entrar{width:100%;margin-top:14px;min-height:60px;font-size:18px}#u-entrar:disabled{cursor:default}
+.sin-3d .escena,.sin-3d.edificio{background:url(/demo/lumbre/img/fachada.jpg) center/cover}
 
-  /* Hero */
-  .hero{position:relative;min-height:88vh;display:grid;grid-template-columns:1fr 1fr}
-  .hero-text{padding:96px 56px 64px 32px;display:flex;flex-direction:column;justify-content:space-between;max-width:620px;margin-left:auto}
-  .kicker{font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brasa)}
-  h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,6.4vw,6.2rem);line-height:.98;letter-spacing:-.02em;margin:0 0 28px}
-  h1 em{color:var(--brasa)}
-  .hero p.lead{font-size:20px;max-width:440px}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--linea);padding-top:24px;margin-top:56px}
-  .hero-facts b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
-  .hero-facts span{font-size:16px;color:var(--ceniza)}
-  .hero-img{position:relative;overflow:hidden}
-  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero-img .tag{position:absolute;left:24px;bottom:24px;background:var(--hueso);font-size:16px;padding:8px 14px}
+.unidades{background:var(--negro);color:var(--tiza);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.edificio{position:sticky;top:0;height:100vh;height:100svh}
+#maqueta-unidades{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#cartelito{position:absolute;left:var(--aire);bottom:30px;color:var(--niebla);font-size:16px;pointer-events:none}
+.panel{padding:130px var(--aire) 110px 0}
+.panel h2{font-size:clamp(2.4rem,4.5vw,4.8rem)}
+.panel>p{color:var(--niebla);margin-top:22px;max-width:32em}
+#lista{display:flex;flex-wrap:wrap;gap:22px 34px;margin:44px 0 0}
+#lista p{font-size:16px;color:var(--niebla);margin-bottom:8px}.grupo>div{display:flex;gap:4px;flex-wrap:wrap}
+#lista button{min-width:48px;height:48px;padding:0 8px;font-weight:600;font-size:16px;background:var(--niebla);color:var(--negro);transition:background .2s}
+#lista button:hover,#lista button[aria-pressed=true]{background:#fff}
+#lista button.r,#lista button.v{background:#2B2B2B;color:#A0A0A0}#lista button[aria-pressed=true]{box-shadow:0 0 0 2px var(--negro),0 0 0 4px var(--tiza)}
+.ficha{margin-top:52px;border-top:1px solid #444;padding-top:28px}
+.ficha-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+#u-nombre{font-family:var(--tit);font-weight:500;font-size:clamp(4.4rem,8vw,8rem);line-height:.8;letter-spacing:-.05em}
+.ficha-cab div{text-align:right}#u-estado{color:var(--niebla)}
+#plano{position:relative;width:var(--w,88%);margin:44px auto 34px;isolation:isolate;background:var(--negro)}
+#plano canvas,#plano svg{position:absolute;inset:0;width:100%;height:100%}
+#plano svg{mix-blend-mode:difference;fill:none;stroke:#E6E6E6}#plano text{fill:#E6E6E6;stroke:none;font-family:'Inter',sans-serif;font-weight:500}
+#u-sol{font-family:var(--tit);font-size:clamp(1.5rem,2.2vw,2.1rem);line-height:1.2;letter-spacing:-.02em;min-height:2.4em;text-wrap:balance}
+.controles{display:grid;grid-template-columns:auto 1fr;gap:4px 26px;align-items:center;margin-top:14px}
+#reloj-plano{font-family:var(--tit);font-weight:300;font-size:2.6rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2.6em}
+.meses{grid-column:1/-1;display:flex;gap:24px}.meses button{min-height:44px;color:#A0A0A0;font-weight:500}.meses button[aria-pressed=true]{color:#fff;font-weight:700}
+.ficha .btn{margin-top:26px}
 
-  section{padding:120px 0}
-  h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4.2vw,3.8rem);line-height:1.05;letter-spacing:-.015em;margin-bottom:28px}
-  h2 em{color:var(--brasa)}
-  .eyebrow{font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ceniza);margin-bottom:18px}
+.idea{padding:clamp(100px,13vw,200px) 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
+.idea h2{grid-column:1/-1;padding:0 var(--aire);font-size:clamp(2.7rem,8.6vw,9.4rem);line-height:.88}
+.idea .f1{grid-column:1/8;margin-top:clamp(50px,7vw,110px);aspect-ratio:7/8}
+.idea .txt{grid-column:8/13;align-self:end;padding:40px var(--aire) 0 clamp(10px,2vw,40px);font-size:20px}.idea .txt p+p{margin-top:1em}
+.idea .f2{grid-column:8/12;margin:clamp(-260px,-15vw,-80px) 0 0;aspect-ratio:3/4}
+.sombra{position:relative;overflow:hidden;--p:0}.sombra img{width:100%;height:100%;object-fit:cover}
+.sombra::after{content:"";position:absolute;inset:0;background:#141414;opacity:.8;clip-path:polygon(calc(-60% + var(--p)*220%) 0,220% 0,220% 100%,calc(-120% + var(--p)*220%) 100%)}
 
-  /* Concepto */
-  .concepto .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
-  .concepto p + p{margin-top:1em}
-  .concepto img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.terraza{padding:clamp(100px,13vw,200px) var(--aire);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.terraza .a{grid-column:7/13;grid-row:1/3;aspect-ratio:4/5}
+.terraza header{grid-column:1/7;padding-right:20px}.terraza header p{margin-top:28px;max-width:26em;font-size:20px}
+.terraza .b{grid-column:1/5;aspect-ratio:3/4;align-self:end}.terraza .c{grid-column:1/13;aspect-ratio:21/11}
 
-  /* Unidades */
-  .unidades{background:var(--carbon);color:var(--hueso)}
-  .unidades .eyebrow{color:var(--ambar)}
-  .unidades h2 em{color:var(--ambar)}
-  .tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
-  .tipo{border:1px solid rgba(244,244,244,.18);padding:32px 28px;display:flex;flex-direction:column}
-  .tipo .plano{height:150px;margin-bottom:28px;border:1px solid rgba(244,244,244,.25);position:relative}
-  .tipo h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:6px}
-  .tipo .m2{color:var(--ambar);font-weight:600;font-size:17px}
-  .tipo ul{list-style:none;margin:20px 0 24px;font-size:17px;color:rgba(244,244,244,.8)}
-  .tipo li{padding:8px 0;border-top:1px solid rgba(244,244,244,.12)}
-  .disp{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:16px}
-  .disp i{width:10px;height:10px;border-radius:50%;background:var(--ambar);display:inline-block}
+.obra{background:#DEDEDE;padding:clamp(90px,11vw,170px) var(--aire) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px clamp(40px,7vw,120px);align-items:end}
+#obra{width:100%;max-height:92vh;overflow:visible}
+#obra .hecho{fill:var(--negro)}#obra .hueco{fill:var(--hormigon)}#obra .baranda{fill:var(--grafito)}#obra .falta{fill:none;stroke:#7A7A7A;stroke-width:.05}#obra .lleno{fill:#DEDEDE}#obra .piso{stroke:var(--negro);stroke-width:.12}
+.obra-txt{padding-bottom:clamp(60px,8vw,120px)}.obra-txt>p{margin-top:26px;max-width:30em}
+.pasos{list-style:none;margin-top:44px}.pasos li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid #A9A9A9;color:#4A4A4A}.pasos .ok{color:var(--negro);font-weight:600}
 
-  /* Tabla */
-  .tabla{margin-top:16px;overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:17px;min-width:560px}
-  th{text-align:left;font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--ambar);padding:14px 12px;border-bottom:1px solid rgba(244,244,244,.25)}
-  td{padding:14px 12px;border-bottom:1px solid rgba(244,244,244,.1)}
-  td .estado{font-size:16px;padding:4px 10px;border:1px solid rgba(244,244,244,.3)}
-  td .estado.libre{border-color:var(--ambar);color:var(--ambar)}
-  td .estado.vendida{color:rgba(244,244,244,.45)}
+.barrio{position:relative;background:#ECECEC;overflow:hidden}
+#barrio{width:100%;height:clamp(560px,62vw,940px);fill:#C6C6C6}
+#barrio .verde{fill:#DADADA}#barrio .senda{stroke:#ECECEC;stroke-width:5}#barrio .arbol{fill:#8C8C8C}#barrio .radio{fill:none;stroke:var(--negro);stroke-width:1.2;stroke-dasharray:5 5}#barrio .claro{fill:#ECECEC}#barrio .lumbre{fill:#000}
+.barrio-txt{position:absolute;left:var(--aire);bottom:var(--aire);background:var(--tiza);padding:clamp(26px,3vw,46px);width:min(520px,calc(100% - 2*var(--aire)))}
+.barrio-txt h2{font-size:clamp(2.2rem,3.8vw,3.8rem)}.barrio-txt p{margin-top:18px}
+.barrio dl{margin-top:22px}.barrio dl div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--niebla)}.barrio dd{font-weight:600}
 
-  /* Avance */
-  .avance .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-  .barra{height:14px;background:var(--linea);margin:28px 0 12px;position:relative}
-  .barra span{position:absolute;inset:0 auto 0 0;width:38%;background:var(--brasa)}
-  .hitos{list-style:none;margin-top:28px}
-  .hitos li{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--linea);font-size:17px}
-  .hitos li i{width:14px;height:14px;border-radius:50%;border:2px solid var(--brasa)}
-  .hitos li.ok i{background:var(--brasa)}
-  .hitos li span{color:var(--ceniza);font-size:16px}
+.cierre{background:var(--negro);color:var(--tiza);padding:clamp(100px,14vw,220px) var(--aire) clamp(70px,8vw,120px)}
+.cierre h2{font-size:clamp(2.7rem,8.6vw,9.4rem);line-height:.88}.cierre h2 span{color:var(--hormigon)}
+.cierre>div{display:flex;flex-wrap:wrap;gap:36px 80px;justify-content:space-between;align-items:flex-end;margin-top:clamp(44px,6vw,90px)}
+.cierre p{max-width:33em;font-size:20px}.botones{display:flex;flex-wrap:wrap;gap:12px}
+footer{background:var(--negro);color:#A0A0A0;font-size:16px;padding:26px var(--aire) 40px;border-top:1px solid #383838}footer a{color:var(--tiza);font-weight:600}
 
-  /* Amenities */
-  .amen-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:20px;margin-top:40px}
-  .amen-grid figure{position:relative;overflow:hidden}
-  .amen-grid figure img{width:100%;height:100%;object-fit:cover}
-  .amen-grid figure:first-child{grid-row:span 2;aspect-ratio:4/3.4}
-  .amen-grid figcaption{position:absolute;left:16px;bottom:16px;background:var(--hueso);font-size:16px;padding:6px 12px}
-  .amen-list{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
-  .amen-list div{border-top:2px solid var(--carbon);padding-top:14px;font-size:17px;font-weight:500}
+/* --- Lujo: letra fina, aire y casi nada mas en pantalla --- */
+h1,h2,.panel h2,.barrio-txt h2{font-weight:300;text-transform:none;letter-spacing:-.05em;line-height:.98}
+.portada,.portada.noche{color:var(--tiza);height:260vh}.portada h1{font-size:clamp(3.3rem,8.4vw,9.6rem);line-height:.92;max-width:6.4em}
+.portada-texto p{margin-top:30px;color:#D0D0D0}
+.portada-texto{bottom:clamp(72px,10vh,96px)}
+.dial{width:220px}.reloj{font-size:2.5rem;font-weight:300}
+.escena::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(16,16,16,.72));pointer-events:none;z-index:0}.portada-texto{z-index:1}
+nav.sobre .chico{opacity:1}nav div{font-weight:400}nav .btn,nav[data-t=oscuro] .btn{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor;font-weight:500}nav .btn:hover{background:var(--tiza)!important;color:var(--negro)!important}
+nav[data-t=oscuro]{background:#121212}nav.sobre{background:none}
+input[type=range]::-webkit-slider-runnable-track{height:1px}input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-10px}
+.unidades,.cierre,footer{background:#121212}#plano{background:#121212}
+.unidades{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.panel{padding:190px var(--aire) 170px clamp(0px,2vw,40px)}
+.panel h2{font-size:clamp(2.8rem,5.4vw,6rem)}.panel>p{margin-top:32px}
+#lista{flex-direction:column;gap:0;margin-top:72px;border-bottom:1px solid #333}.grupo{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #333;padding:12px 0}#lista p{margin:0;white-space:nowrap}
+#lista button,#lista button.r,#lista button.v{background:none;min-width:46px;height:46px;padding:0 6px;font:400 18px var(--tit);color:#fff}
+#lista button.r,#lista button.v{color:#7C7C7C}#lista button:hover{background:#2A2A2A}#lista button[aria-pressed=true]{background:var(--tiza);color:#121212;box-shadow:none}
+.ficha{border:0;margin-top:90px;padding:0}#u-nombre{font-weight:300;font-size:clamp(5.5rem,10vw,11rem)}
+#plano{margin:64px auto 48px}#u-sol{font-weight:300;font-size:clamp(1.6rem,2.5vw,2.5rem)}
+.ficha .btn{margin-top:44px}.btn{font-weight:500}
+.idea{padding-top:clamp(140px,19vw,300px)}.idea h2,.cierre h2{font-size:clamp(3.2rem,9.6vw,11rem);line-height:.92}.idea .f1{margin-top:clamp(80px,12vw,190px)}
+.idea .f2{grid-column:7/12;margin-top:clamp(80px,11vw,180px)}.terraza header{align-self:end;padding-bottom:10px}.terraza .a{grid-row:1}.terraza .c{margin-top:clamp(60px,9vw,140px)}section{scroll-margin-top:0}
+.escena::before{content:"";position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(rgba(16,16,16,.92) 25%,transparent);z-index:1;pointer-events:none}
+.terraza{padding-block:clamp(140px,19vw,300px)}.terraza header p{margin-top:40px}
+.obra{background:var(--tiza);padding-top:0}.obra-txt{padding-bottom:clamp(80px,11vw,170px)}#obra .baranda{fill:#4a4a4a}#obra .lleno{fill:var(--tiza)}#obra .falta{stroke:#9A9A9A;stroke-width:.03}.pasos{margin-top:64px}.pasos li{border-color:#D2D2D2;padding:18px 0}.pasos .ok{font-weight:500}
+.barrio{background:#121212;color:var(--tiza)}#barrio{height:clamp(640px,70vw,1080px);fill:#262626}#barrio .verde{fill:#1C1C1C}#barrio .senda{stroke:#121212}#barrio .arbol{fill:#4A4A4A}#barrio .claro{fill:#121212}#barrio .lumbre{fill:#fff}
+.barrio::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121212 12%,rgba(18,18,18,.8) 32%,transparent 52%);pointer-events:none}
+.barrio-txt{background:none;padding:0;z-index:1;bottom:clamp(60px,8vw,130px);width:min(560px,calc(100% - 2*var(--aire)))}.barrio-txt h2{font-size:clamp(2.8rem,5.4vw,6rem)}.barrio dl{margin-top:44px}.barrio dl div{border-color:#3A3A3A;padding:14px 0}.barrio dd{font-weight:400;color:var(--niebla)}
+.cierre{padding-top:clamp(140px,19vw,300px)}.cierre h2 span{color:#8C8C8C;display:block}
+#maqueta-unidades{-webkit-mask:linear-gradient(90deg,#000 74%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 74%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
 
-  /* Ubicación */
-  .ubic{background:#EBEBEB}
-  .ubic .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-  .mapa{aspect-ratio:1/1;background:var(--hueso);position:relative;overflow:hidden;border:1px solid var(--linea)}
-  .cerca{list-style:none;margin-top:24px}
-  .cerca li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--linea);font-size:17px}
-  .cerca li b{font-weight:600}
-
-  /* Contacto */
-  .contacto{background:var(--brasa);color:var(--hueso);text-align:center}
-  .contacto h2 em{color:var(--carbon)}
-  .contacto p{max-width:560px;margin:0 auto}
-  .contacto .btn{background:var(--carbon);border-color:var(--carbon);margin-top:32px}
-  .contacto .btn:hover{background:var(--hueso);color:var(--carbon)}
-
-  footer{background:var(--carbon);color:rgba(244,244,244,.75);font-size:16px;padding:40px 0}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-  footer a{color:var(--hueso)}
-
-  @media (max-width:900px){
-    .wrap{padding:0 20px}
-    .links{display:none}
-    .hero{grid-template-columns:1fr;min-height:auto}
-    .hero-img{order:-1;aspect-ratio:4/3}
-    .hero-text{padding:48px 20px;max-width:none;margin:0}
-    .hero-facts b{font-size:28px}
-    section{padding:80px 0}
-    .concepto .wrap,.avance .wrap,.ubic .wrap{grid-template-columns:1fr;gap:40px}
-    .tipos{grid-template-columns:1fr}
-    .amen-grid{grid-template-columns:1fr}
-    .amen-grid figure:first-child{grid-row:auto}
-    .amen-list{grid-template-columns:1fr 1fr}
-    nav .btn{padding:10px 16px}
-  }
-  h1,h2,.h2,.tapa h1,.contra h2{font-family:var(--serif)!important;font-weight:500!important;text-transform:uppercase;letter-spacing:-.01em!important;line-height:1!important}
-  em{font-style:normal}
-  .contacto h2 em,.cta h2 em,.contra em{color:#D9D9D9!important}
-  .eyebrow,.kicker{color:var(--ceniza)!important}
-  .unidades .eyebrow,.numeros .eyebrow{color:var(--ambar)!important}
+@media (max-width:900px){
+ .barrio::after{display:none}.panel{padding:70px var(--aire) 110px}.grupo{flex-direction:column;align-items:flex-start;gap:2px}#lista{margin-top:48px}#lista button,#lista button.r,#lista button.v{min-width:44px}.grupo>div{margin-left:-10px}.aviso span{display:none}.portada-texto{bottom:58px}.dial{width:100%}.portada{height:220vh}.obra-txt{padding-top:44px}
+ nav div{display:none}nav .btn{margin-left:auto}nav{height:68px;margin-bottom:-68px}
+ .portada{height:200vh}.palabra{top:86px}.portada-texto{flex-direction:column;align-items:stretch;gap:12px}.portada-texto p{margin-top:12px;line-height:1.45;font-size:17px}
+ .dial{width:100%;display:flex;align-items:center;gap:18px}.reloj{font-size:3rem;min-width:2.5em}
+ .unidades{display:block}.edificio{position:relative;height:74svh}.edificio #cartelito{bottom:10px}.panel{}
+ #plano{width:min(100%,calc(var(--w) + 14%))}
+ .idea,.terraza,.obra{display:block}.idea .f1{width:88%}.idea .txt{padding:36px var(--aire) 0;font-size:18px}
+ .terraza header{padding:0 0 40px}.terraza header p,.cierre p{font-size:18px}.terraza figure+figure{margin-top:16px}.idea .f2{width:72%;margin:60px var(--aire) 0 auto}.terraza .c{width:82%;aspect-ratio:4/5}.entera{height:70svh}
+ #obra{max-height:none;margin-top:20px}.obra-txt{padding-bottom:50px}
+ #barrio{height:440px}.barrio-txt{position:static;width:auto;padding:44px var(--aire) 60px}.botones .btn{width:100%}
+}
+@media (max-width:900px) and (max-height:700px){.portada-texto p{display:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="luz"><path d="M0 -760 H3077 L1585 30 H0Z"/></clipPath>
-  <symbol id="logo" viewBox="45 -742 3777 757"><path d="M46.9 0V-727.5H200.2V-127H512.2V0Z M1006.2 -727.5H1160.1V-255.4Q1160.1 -175.8 1122.2 -116Q1084.4 -56.2 1016.5 -22.9Q948.6 10.3 858.3 10.3Q768 10.3 700.1 -22.9Q632.2 -56.2 594.6 -116Q557 -175.8 557 -255.4V-727.5H710.4V-268.1Q710.4 -226.6 728.9 -194.1Q747.5 -161.6 780.7 -143.3Q813.9 -125 858.3 -125Q903.2 -125 936.4 -143.3Q969.6 -161.6 987.9 -194.1Q1006.2 -226.6 1006.2 -268.1Z M1228.8 -727.5H1418.8L1618.9 -238.8H1627.2L1827.9 -727.5H2018.4V0H1868V-473.6H1862.1L1673.1 -3.4H1571.6L1384.1 -474.6H1378.2V0H1228.8Z M2087.1 0V-727.5H2378.1Q2458.2 -727.5 2511.9 -703.6Q2565.6 -679.7 2592.7 -637.7Q2619.8 -595.7 2619.8 -541Q2619.8 -498.5 2602.5 -466.3Q2585.2 -434.1 2555.6 -413.6Q2526.1 -393.1 2488 -384.8V-377.4Q2529.5 -375.5 2566.1 -354Q2602.7 -332.5 2625.4 -293.7Q2648.1 -254.9 2648.1 -201.2Q2648.1 -143.6 2619.6 -97.9Q2591 -52.2 2535.4 -26.1Q2479.7 0 2397.7 0ZM2240.4 -125.5H2366.4Q2430.4 -125.5 2459.9 -150.4Q2489.5 -175.3 2489.5 -216.3Q2489.5 -246.6 2475 -269.8Q2460.6 -293 2433.8 -306.2Q2406.9 -319.3 2369.8 -319.3H2240.4ZM2240.4 -422.9H2354.7Q2386.4 -422.9 2411.1 -434.1Q2435.7 -445.3 2449.9 -466.1Q2464.1 -486.8 2464.1 -515.6Q2464.1 -554.7 2436.5 -578.9Q2408.9 -603 2357.6 -603H2240.4Z M2690 0V-727.5H2976.7Q3059.2 -727.5 3117.5 -698.2Q3175.9 -668.9 3206.9 -615.5Q3237.9 -562 3237.9 -489.7Q3237.9 -417.5 3206.6 -365.2Q3175.4 -313 3116.1 -285.4Q3056.7 -257.8 2972.8 -257.8H2780.9V-381.3H2947.9Q2992.3 -381.3 3021.3 -393.6Q3050.4 -405.8 3064.8 -429.7Q3079.2 -453.6 3079.2 -489.7Q3079.2 -526.4 3064.8 -551Q3050.4 -575.7 3021.1 -588.6Q2991.8 -601.6 2947.4 -601.6H2843.4V0ZM3093.8 0 2916.6 -331.1H3082.6L3263.8 0Z M3289.1 0V-727.5H3779.3V-600.6H3442.4V-429.7H3753.9V-305.2H3442.4V-127H3780.3V0Z" style="fill:var(--sombra,#8C8C8C)"/><path d="M46.9 0V-727.5H200.2V-127H512.2V0Z M1006.2 -727.5H1160.1V-255.4Q1160.1 -175.8 1122.2 -116Q1084.4 -56.2 1016.5 -22.9Q948.6 10.3 858.3 10.3Q768 10.3 700.1 -22.9Q632.2 -56.2 594.6 -116Q557 -175.8 557 -255.4V-727.5H710.4V-268.1Q710.4 -226.6 728.9 -194.1Q747.5 -161.6 780.7 -143.3Q813.9 -125 858.3 -125Q903.2 -125 936.4 -143.3Q969.6 -161.6 987.9 -194.1Q1006.2 -226.6 1006.2 -268.1Z M1228.8 -727.5H1418.8L1618.9 -238.8H1627.2L1827.9 -727.5H2018.4V0H1868V-473.6H1862.1L1673.1 -3.4H1571.6L1384.1 -474.6H1378.2V0H1228.8Z M2087.1 0V-727.5H2378.1Q2458.2 -727.5 2511.9 -703.6Q2565.6 -679.7 2592.7 -637.7Q2619.8 -595.7 2619.8 -541Q2619.8 -498.5 2602.5 -466.3Q2585.2 -434.1 2555.6 -413.6Q2526.1 -393.1 2488 -384.8V-377.4Q2529.5 -375.5 2566.1 -354Q2602.7 -332.5 2625.4 -293.7Q2648.1 -254.9 2648.1 -201.2Q2648.1 -143.6 2619.6 -97.9Q2591 -52.2 2535.4 -26.1Q2479.7 0 2397.7 0ZM2240.4 -125.5H2366.4Q2430.4 -125.5 2459.9 -150.4Q2489.5 -175.3 2489.5 -216.3Q2489.5 -246.6 2475 -269.8Q2460.6 -293 2433.8 -306.2Q2406.9 -319.3 2369.8 -319.3H2240.4ZM2240.4 -422.9H2354.7Q2386.4 -422.9 2411.1 -434.1Q2435.7 -445.3 2449.9 -466.1Q2464.1 -486.8 2464.1 -515.6Q2464.1 -554.7 2436.5 -578.9Q2408.9 -603 2357.6 -603H2240.4Z M2690 0V-727.5H2976.7Q3059.2 -727.5 3117.5 -698.2Q3175.9 -668.9 3206.9 -615.5Q3237.9 -562 3237.9 -489.7Q3237.9 -417.5 3206.6 -365.2Q3175.4 -313 3116.1 -285.4Q3056.7 -257.8 2972.8 -257.8H2780.9V-381.3H2947.9Q2992.3 -381.3 3021.3 -393.6Q3050.4 -405.8 3064.8 -429.7Q3079.2 -453.6 3079.2 -489.7Q3079.2 -526.4 3064.8 -551Q3050.4 -575.7 3021.1 -588.6Q2991.8 -601.6 2947.4 -601.6H2843.4V0ZM3093.8 0 2916.6 -331.1H3082.6L3263.8 0Z M3289.1 0V-727.5H3779.3V-600.6H3442.4V-429.7H3753.9V-305.2H3442.4V-127H3780.3V0Z" fill="currentColor" clip-path="url(#luz)"/></symbol>
-  <symbol id="simbolo" viewBox="0 0 100 100"><path d="M0 0H100V100H0Z" style="fill:var(--sombra,#8C8C8C)"/><path d="M0 0H100V22L0 78Z" fill="currentColor"/></symbol>
-</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="luz"><path d="M0 -760 H3077 L1585 30 H0Z"/></clipPath></defs></svg>
 
-<div class="demo"><strong>Proyecto demo.</strong> Lumbre no existe: es un edificio imaginado por <a href="https://liscreativestudio.com">LIS. Creative Studio</a> para mostrar cómo diseñamos la marca y la web de un emprendimiento. <a href="/demo/lumbre/marca">Ver la marca →</a></div>
-
-<nav>
-  <div class="wrap">
-    <a href="#" class="logo" aria-label="Lumbre">
-      <svg viewBox="0 0 3777 757" aria-hidden="true"><use href="#logo"/></svg>
-    </a>
-    <div class="links"><a href="#concepto">El edificio</a><a href="#unidades">Unidades</a><a href="#avance">Avance de obra</a><a href="#ubicacion">Ubicación</a></div>
-    <a href="#contacto" class="btn">Agendá una visita</a>
-  </div>
+<p class="aviso">Lumbre es un edificio imaginado por <a href="https://liscreativestudio.com">LIS<span>.&nbsp;Creative&nbsp;Studio</span></a></p>
+<nav data-t="oscuro" class="sobre" aria-label="Principal">
+  <a href="#inicio" class="chico" aria-label="Lumbre, volver al inicio"><svg viewBox="45 -742 3777 757" ><path d="M46.9 0V-727.5H200.2V-127H512.2V0Z M1006.2 -727.5H1160.1V-255.4Q1160.1 -175.8 1122.2 -116Q1084.4 -56.2 1016.5 -22.9Q948.6 10.3 858.3 10.3Q768 10.3 700.1 -22.9Q632.2 -56.2 594.6 -116Q557 -175.8 557 -255.4V-727.5H710.4V-268.1Q710.4 -226.6 728.9 -194.1Q747.5 -161.6 780.7 -143.3Q813.9 -125 858.3 -125Q903.2 -125 936.4 -143.3Q969.6 -161.6 987.9 -194.1Q1006.2 -226.6 1006.2 -268.1Z M1228.8 -727.5H1418.8L1618.9 -238.8H1627.2L1827.9 -727.5H2018.4V0H1868V-473.6H1862.1L1673.1 -3.4H1571.6L1384.1 -474.6H1378.2V0H1228.8Z M2087.1 0V-727.5H2378.1Q2458.2 -727.5 2511.9 -703.6Q2565.6 -679.7 2592.7 -637.7Q2619.8 -595.7 2619.8 -541Q2619.8 -498.5 2602.5 -466.3Q2585.2 -434.1 2555.6 -413.6Q2526.1 -393.1 2488 -384.8V-377.4Q2529.5 -375.5 2566.1 -354Q2602.7 -332.5 2625.4 -293.7Q2648.1 -254.9 2648.1 -201.2Q2648.1 -143.6 2619.6 -97.9Q2591 -52.2 2535.4 -26.1Q2479.7 0 2397.7 0ZM2240.4 -125.5H2366.4Q2430.4 -125.5 2459.9 -150.4Q2489.5 -175.3 2489.5 -216.3Q2489.5 -246.6 2475 -269.8Q2460.6 -293 2433.8 -306.2Q2406.9 -319.3 2369.8 -319.3H2240.4ZM2240.4 -422.9H2354.7Q2386.4 -422.9 2411.1 -434.1Q2435.7 -445.3 2449.9 -466.1Q2464.1 -486.8 2464.1 -515.6Q2464.1 -554.7 2436.5 -578.9Q2408.9 -603 2357.6 -603H2240.4Z M2690 0V-727.5H2976.7Q3059.2 -727.5 3117.5 -698.2Q3175.9 -668.9 3206.9 -615.5Q3237.9 -562 3237.9 -489.7Q3237.9 -417.5 3206.6 -365.2Q3175.4 -313 3116.1 -285.4Q3056.7 -257.8 2972.8 -257.8H2780.9V-381.3H2947.9Q2992.3 -381.3 3021.3 -393.6Q3050.4 -405.8 3064.8 -429.7Q3079.2 -453.6 3079.2 -489.7Q3079.2 -526.4 3064.8 -551Q3050.4 -575.7 3021.1 -588.6Q2991.8 -601.6 2947.4 -601.6H2843.4V0ZM3093.8 0 2916.6 -331.1H3082.6L3263.8 0Z M3289.1 0V-727.5H3779.3V-600.6H3442.4V-429.7H3753.9V-305.2H3442.4V-127H3780.3V0Z" fill="#8C8C8C"/><path d="M46.9 0V-727.5H200.2V-127H512.2V0Z M1006.2 -727.5H1160.1V-255.4Q1160.1 -175.8 1122.2 -116Q1084.4 -56.2 1016.5 -22.9Q948.6 10.3 858.3 10.3Q768 10.3 700.1 -22.9Q632.2 -56.2 594.6 -116Q557 -175.8 557 -255.4V-727.5H710.4V-268.1Q710.4 -226.6 728.9 -194.1Q747.5 -161.6 780.7 -143.3Q813.9 -125 858.3 -125Q903.2 -125 936.4 -143.3Q969.6 -161.6 987.9 -194.1Q1006.2 -226.6 1006.2 -268.1Z M1228.8 -727.5H1418.8L1618.9 -238.8H1627.2L1827.9 -727.5H2018.4V0H1868V-473.6H1862.1L1673.1 -3.4H1571.6L1384.1 -474.6H1378.2V0H1228.8Z M2087.1 0V-727.5H2378.1Q2458.2 -727.5 2511.9 -703.6Q2565.6 -679.7 2592.7 -637.7Q2619.8 -595.7 2619.8 -541Q2619.8 -498.5 2602.5 -466.3Q2585.2 -434.1 2555.6 -413.6Q2526.1 -393.1 2488 -384.8V-377.4Q2529.5 -375.5 2566.1 -354Q2602.7 -332.5 2625.4 -293.7Q2648.1 -254.9 2648.1 -201.2Q2648.1 -143.6 2619.6 -97.9Q2591 -52.2 2535.4 -26.1Q2479.7 0 2397.7 0ZM2240.4 -125.5H2366.4Q2430.4 -125.5 2459.9 -150.4Q2489.5 -175.3 2489.5 -216.3Q2489.5 -246.6 2475 -269.8Q2460.6 -293 2433.8 -306.2Q2406.9 -319.3 2369.8 -319.3H2240.4ZM2240.4 -422.9H2354.7Q2386.4 -422.9 2411.1 -434.1Q2435.7 -445.3 2449.9 -466.1Q2464.1 -486.8 2464.1 -515.6Q2464.1 -554.7 2436.5 -578.9Q2408.9 -603 2357.6 -603H2240.4Z M2690 0V-727.5H2976.7Q3059.2 -727.5 3117.5 -698.2Q3175.9 -668.9 3206.9 -615.5Q3237.9 -562 3237.9 -489.7Q3237.9 -417.5 3206.6 -365.2Q3175.4 -313 3116.1 -285.4Q3056.7 -257.8 2972.8 -257.8H2780.9V-381.3H2947.9Q2992.3 -381.3 3021.3 -393.6Q3050.4 -405.8 3064.8 -429.7Q3079.2 -453.6 3079.2 -489.7Q3079.2 -526.4 3064.8 -551Q3050.4 -575.7 3021.1 -588.6Q2991.8 -601.6 2947.4 -601.6H2843.4V0ZM3093.8 0 2916.6 -331.1H3082.6L3263.8 0Z M3289.1 0V-727.5H3779.3V-600.6H3442.4V-429.7H3753.9V-305.2H3442.4V-127H3780.3V0Z" fill="currentColor" clip-path="url(#luz)"/></svg></a>
+  <div><a href="#unidades">Unidades</a><a href="#edificio">El edificio</a><a href="#obra-avance">La obra</a><a href="#barrio-echesortu">El barrio</a></div>
+  <a href="#contacto" class="btn">Agendá una visita</a>
 </nav>
 
-<header class="hero">
-  <div class="hero-text">
-    <div>
-      <h1>La luz de la tarde, <em>en casa.</em></h1>
-      <p class="lead">Dieciséis departamentos de uno, dos y tres dormitorios en Echesortu, Rosario, con balcones al oeste para que el sol de la tarde entre hasta el living.</p>
-      <div class="hero-cta"><a href="#unidades" class="btn">Ver unidades disponibles</a><a href="/demo/lumbre/brochure/lumbre-brochure.pdf" class="btn ghost" target="_blank" rel="noopener">Descargá el brochure</a></div>
-    </div>
-    <div class="hero-facts">
-      <div><b>16</b><span>unidades</span></div>
-      <div><b>38%</b><span>avance de obra</span></div>
-      <div><b>2028</b><span>entrega estimada</span></div>
-    </div>
-  </div>
-  <div class="hero-img"><img src="/demo/lumbre/img/fachada.jpg" alt="Fachada con balcones curvos iluminados por el sol de la tarde"><span class="tag">Imagen ilustrativa</span></div>
-</header>
-
-<section class="concepto" id="concepto">
-  <div class="wrap">
-    <div>
-      <h2>Pensado para la <em>hora dorada.</em></h2>
-      <p>Lumbre es un edificio de nueve pisos en Echesortu, a tres cuadras de una plaza con árboles enormes. Lo pensamos alrededor de un momento del día: esa hora en la que el sol baja, entra de costado y vuelve todo más cálido.</p>
-      <p>Por eso cada departamento tiene su balcón al oeste, con aberturas de piso a techo, y los materiales son pocos y nobles: ladrillo, hormigón visto y madera, que con esa luz se ven todavía mejor.</p>
-    </div>
-    <img src="/demo/lumbre/img/luz.jpg" alt="Living con luz natural entrando por la ventana" loading="lazy">
-  </div>
-</section>
-
-<section class="unidades" id="unidades">
-  <div class="wrap">
-    <h2>Tres tipologías, <em>un mismo atardecer.</em></h2>
-    <div class="tipos">
-      <article class="tipo">
-        <div class="plano"><svg viewBox="0 0 200 150" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="#BDBDBD" stroke-width="1.5"><rect x="30" y="20" width="140" height="110"/><line x1="100" y1="20" x2="100" y2="80"/><line x1="30" y1="80" x2="130" y2="80"/><rect x="170" y="40" width="18" height="70" stroke-dasharray="4 3"/></g></svg></div>
-        <h3>Tipo B · 1 dormitorio</h3>
-        <p class="m2">46 m² + balcón de 6 m²</p>
-        <ul><li>Living comedor con cocina integrada</li><li>Dormitorio con placard</li><li>Balcón al oeste</li></ul>
-        <p class="disp"><i></i>3 de 7 disponibles</p>
-      </article>
-      <article class="tipo">
-        <div class="plano"><svg viewBox="0 0 200 150" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="#BDBDBD" stroke-width="1.5"><rect x="20" y="15" width="160" height="120"/><line x1="80" y1="15" x2="80" y2="70"/><line x1="130" y1="15" x2="130" y2="70"/><line x1="20" y1="70" x2="180" y2="70"/><rect x="180" y="35" width="16" height="85" stroke-dasharray="4 3"/></g></svg></div>
-        <h3>Tipo A · 2 dormitorios</h3>
-        <p class="m2">68 m² + balcón de 8 m²</p>
-        <ul><li>Dormitorio principal en suite</li><li>Cocina con lavadero separado</li><li>Balcón corrido al oeste</li></ul>
-        <p class="disp"><i></i>5 de 7 disponibles</p>
-      </article>
-      <article class="tipo">
-        <div class="plano"><svg viewBox="0 0 200 150" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="#BDBDBD" stroke-width="1.5"><rect x="10" y="15" width="130" height="120"/><line x1="55" y1="15" x2="55" y2="65"/><line x1="100" y1="15" x2="100" y2="65"/><line x1="10" y1="65" x2="140" y2="65"/><rect x="140" y="15" width="50" height="120" stroke-dasharray="4 3"/></g></svg></div>
-        <h3>PH · 3 dormitorios</h3>
-        <p class="m2">112 m² + terraza de 40 m²</p>
-        <ul><li>Terraza propia con parrillero</li><li>Dos baños completos</li><li>Últimos dos pisos</li></ul>
-        <p class="disp"><i></i>2 de 2 disponibles</p>
-      </article>
-    </div>
-
-    <div class="tabla" style="margin-top:56px">
-      <table>
-        <thead><tr><th>Piso</th><th>Unidad</th><th>Tipo</th><th>Superficie</th><th>Estado</th></tr></thead>
-        <tbody>
-          <tr><td>1°</td><td>1A</td><td>2 dormitorios</td><td>76 m²</td><td><span class="estado vendida">Vendida</span></td></tr>
-          <tr><td>1°</td><td>1B</td><td>1 dormitorio</td><td>52 m²</td><td><span class="estado vendida">Vendida</span></td></tr>
-          <tr><td>2°</td><td>2A</td><td>2 dormitorios</td><td>76 m²</td><td><span class="estado libre">Disponible</span></td></tr>
-          <tr><td>2°</td><td>2B</td><td>1 dormitorio</td><td>52 m²</td><td><span class="estado vendida">Reservada</span></td></tr>
-          <tr><td>3°</td><td>3A</td><td>2 dormitorios</td><td>76 m²</td><td><span class="estado libre">Disponible</span></td></tr>
-          <tr><td>3°</td><td>3B</td><td>1 dormitorio</td><td>52 m²</td><td><span class="estado libre">Disponible</span></td></tr>
-          <tr><td>8°–9°</td><td>PH 1 y 2</td><td>3 dormitorios</td><td>152 m²</td><td><span class="estado libre">Disponible</span></td></tr>
-        </tbody>
-      </table>
+<main>
+<section class="portada" id="inicio" data-tono="oscuro" data-maqueta>
+  <div class="escena">
+    <canvas id="maqueta" role="img" aria-label="Maqueta de Lumbre, un edificio de nueve pisos con balcones curvos al oeste, iluminada según la hora"></canvas>
+    <div class="portada-texto">
+      <div><h1>La luz de la tarde, en&nbsp;casa</h1><p>Dieciséis departamentos en Echesortu,&nbsp;Rosario</p></div>
+      <div class="dial"><div class="reloj" id="reloj">17:33</div><input type="range" id="hora" min="14.5" max="18.75" step="0.01" value="17.55" aria-label="Hora del día"></div>
     </div>
   </div>
 </section>
 
-<section class="avance" id="avance">
-  <div class="wrap">
-    <div>
-      <h2>Así va <em>la obra.</em></h2>
-      <p>Actualizamos el avance todos los meses, con fotos de la obra, para que sepas en qué etapa está tu departamento sin tener que preguntar.</p>
-      <div class="barra" role="img" aria-label="Avance de obra: 38%"><span></span></div>
-      <p><b>38%</b> · Actualizado en noviembre</p>
-    </div>
-    <ul class="hitos">
-      <li class="ok"><i></i>Excavación y fundaciones<span>Completo</span></li>
-      <li class="ok"><i></i>Estructura hasta el 4° piso<span>Completo</span></li>
-      <li><i></i>Estructura hasta el 9° piso<span>Marzo</span></li>
-      <li><i></i>Mampostería e instalaciones<span>2027</span></li>
-      <li><i></i>Terminaciones y amenities<span>2028</span></li>
-      <li><i></i>Entrega de unidades<span>Dic. 2028</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="amenities">
-  <div class="wrap">
-    <h2>Arriba de todo, <em>la terraza.</em></h2>
-    <div class="amen-grid">
-      <figure><img src="/demo/lumbre/img/pileta.jpg" alt="Pileta en una terraza con deck de madera" loading="lazy"><figcaption>Pileta en la terraza</figcaption></figure>
-      <figure><img src="/demo/lumbre/img/living.jpg" alt="Espacio de usos múltiples luminoso" loading="lazy"><figcaption>SUM</figcaption></figure>
-      <figure><img src="/demo/lumbre/img/banio.jpg" alt="Detalle de baño con luz natural" loading="lazy"><figcaption>Terminaciones</figcaption></figure>
-    </div>
-    <div class="amen-list"><div>Pileta</div><div>Parrillero</div><div>SUM</div><div>Bicicletero</div><div>Cocheras opcionales</div></div>
-  </div>
-</section>
-
-<section class="ubic" id="ubicacion">
-  <div class="wrap">
-    <div class="mapa" aria-hidden="true">
-      <svg viewBox="0 0 400 400" width="100%" height="100%"><g stroke="#E2E2E2" stroke-width="10"><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="320" x2="400" y2="320"/><line x1="90" y1="0" x2="90" y2="400"/><line x1="210" y1="0" x2="210" y2="400"/><line x1="330" y1="0" x2="330" y2="400"/></g><rect x="235" y="225" width="150" height="160" fill="#D6D6D6"/><text x="310" y="312" text-anchor="middle" font-family="Inter, Helvetica, sans-serif" font-size="15" fill="#1A1A1A">Plaza</text><g transform="translate(130 120)"><path d="M0 0H40V40H0Z" fill="#8C8C8C"/><path d="M0 0H40V8.8L0 31.2Z" fill="#1A1A1A"/></g></svg>
-    </div>
-    <div>
-      <h2>Echesortu, <em>a tres cuadras de la plaza.</em></h2>
-      <p>Un barrio de casas bajas, árboles y almacenes de toda la vida, cerca de todo y lejos del ruido del centro.</p>
-      <ul class="cerca">
-        <li>Plaza del barrio <b>3 cuadras</b></li>
-        <li>Mercado y comercios <b>2 cuadras</b></li>
-        <li>Escuelas <b>5 cuadras</b></li>
-        <li>Centro de Rosario <b>10 minutos</b></li>
-      </ul>
+<section class="unidades" id="unidades" data-tono="oscuro">
+  <div class="edificio" data-maqueta><canvas id="maqueta-unidades" role="img" aria-label="Fachada de noche: las ventanas prendidas son las unidades disponibles"></canvas><p id="cartelito">Tocá una ventana o girá el edificio</p></div>
+  <div class="panel">
+    <h2>Donde hay luz, hay lugar</h2>
+    <p>Las ventanas prendidas son los departamentos disponibles. Elegí uno y fijate en el plano hasta dónde entra el sol a cada hora, en verano y en&nbsp;invierno.</p>
+    <div id="lista"></div>
+    <div class="ficha">
+      <div class="ficha-cab"><h3 id="u-nombre">3A</h3><div><p id="u-texto"></p><p id="u-estado"></p></div></div>
+      <figure id="u-foto"><img src="/demo/lumbre/img/v2-unidad-a.jpg" alt="Imagen ilustrativa del interior" loading="lazy"></figure>
+      <button type="button" class="btn inv" id="u-entrar">Entrar a la 3A</button>
+      <div id="plano"><canvas id="plano-sol" aria-hidden="true"></canvas><svg id="plano-lineas" role="img"></svg></div>
+      <p id="u-sol" aria-live="polite"></p>
+      <div class="controles"><span id="reloj-plano">18:00</span><input type="range" id="hora-plano" min="13" max="20.25" step="0.25" value="18" aria-label="Hora para ver el sol en el plano">
+        <div class="meses"><button type="button" data-mes="junio" aria-pressed="false">Junio</button><button type="button" data-mes="marzo" aria-pressed="true">Marzo</button><button type="button" data-mes="diciembre" aria-pressed="false">Diciembre</button></div></div>
+      <a class="btn linea" id="u-consulta" href="#contacto">Consultar por la 3A</a>
     </div>
   </div>
 </section>
 
-<section class="contacto" id="contacto">
-  <div class="wrap">
-    <h2>¿Querés conocer <em>Lumbre?</em></h2>
-    <p>En un emprendimiento real, acá va el formulario para agendar la visita al showroom o pedir precios y financiación en pozo. En este demo, el botón te lleva a LIS: si tenés un edificio en marcha, armamos su marca y su web.</p>
-    <a href="https://liscreativestudio.com/#contact" class="btn">Contame tu emprendimiento →</a>
-    <p style="margin-top:20px"><a href="/demo/lumbre/brochure/lumbre-brochure.pdf" target="_blank" rel="noopener" style="color:var(--hueso);font-weight:600">Ver también el brochure del edificio (PDF)</a></p>
-  </div>
+<section class="idea" id="edificio" data-tono="claro">
+  <h2>Pensado para la hora en que baja el&nbsp;sol</h2>
+  <figure class="f1 sombra"><img src="/demo/lumbre/img/v2-balcones.jpg" alt="Balcones curvos de hormigón cruzados por la sombra de la tarde" loading="lazy"></figure>
+  <div class="txt"><p>Lumbre se pensó alrededor de un momento del día: esa hora en la que el sol entra de costado y cruza todo el&nbsp;living.</p><p>Por eso los balcones miran al oeste y las aberturas van de piso a techo. Los materiales son pocos (ladrillo, hormigón visto y madera) y se eligieron por cómo se ven con esa&nbsp;luz.</p></div>
+  <figure class="f2 sombra"><img src="/demo/lumbre/img/v2-escalera.jpg" alt="Escalera clara de cemento alisado con luz natural" loading="lazy"></figure>
 </section>
 
-<footer>
-  <div class="wrap">
-    <span>Lumbre es un proyecto demo de <a href="https://liscreativestudio.com">LIS. Creative Studio</a>. Edificio, unidades y datos ficticios. Imágenes ilustrativas de Unsplash.</span>
-    <a href="/demo/lumbre/marca">Ver la marca de Lumbre →</a>
-  </div>
-</footer>
+<figure data-tono="claro" class="entera sombra"><img src="/demo/lumbre/img/v2-sombra.jpg" alt="Pared con tres ventanas y la sombra en diagonal" loading="lazy"></figure>
 
+<section class="terraza" data-tono="claro">
+  <header><h2>Arriba, la terraza es de&nbsp;todos</h2><p>Una pileta, un parrillero y un salón para usar cuando viene más gente de la que entra en casa. Abajo hay bicicletero y cocheras&nbsp;opcionales.</p></header>
+  <figure class="a sombra"><img src="/demo/lumbre/img/pileta.jpg" alt="Pileta con deck de madera vista desde arriba" loading="lazy"></figure>
+  <figure class="c sombra"><img src="/demo/lumbre/img/v2-salon.jpg" alt="Sillas de cuero y madera junto a las mesas del salón" loading="lazy"></figure>
+</section>
+
+<section class="obra" id="obra-avance" data-tono="claro">
+  <svg id="obra" viewBox="-3 -1 20.25 32.1" role="img" aria-label="Fachada del edificio con la estructura completa hasta el cuarto piso"></svg>
+  <div class="obra-txt"><h2>La obra va por el cuarto&nbsp;piso</h2><p>El dibujo se completa a medida que avanza la estructura, así quien compró desde el pozo sabe en qué etapa está su departamento sin tener que&nbsp;preguntar.</p>
+    <ul class="pasos"><li class="ok"><span>Excavación y fundaciones</span><span>Listo</span></li><li class="ok"><span>Estructura hasta el 4° piso</span><span>Listo</span></li><li><span>Estructura hasta el 9° piso</span><span>Marzo 2027</span></li><li><span>Mampostería e instalaciones</span><span>2027</span></li><li><span>Terminaciones y terraza</span><span>2028</span></li><li><span>Entrega de unidades</span><span>Diciembre 2028</span></li></ul></div>
+</section>
+
+<section class="barrio" id="barrio-echesortu" data-tono="oscuro">
+  <svg id="barrio" viewBox="0 0 1120 660" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plano ilustrativo del barrio, con el edificio y la plaza a tres cuadras"></svg>
+  <div class="barrio-txt"><h2>Echesortu, a&nbsp;tres cuadras de la&nbsp;plaza</h2><p>Un barrio de casas bajas, árboles y almacenes de toda la vida, lejos del ruido del&nbsp;centro.</p>
+    <dl><div><dt>Mercado y comercios</dt><dd>2 cuadras</dd></div><div><dt>Plaza del barrio</dt><dd>3 cuadras</dd></div><div><dt>Escuelas</dt><dd>5 cuadras</dd></div><div><dt>Centro de Rosario</dt><dd>10 minutos</dd></div></dl></div>
+</section>
+
+<section class="cierre" id="contacto" data-tono="oscuro">
+  <h2>Todavía no existe <span>y ya lo pudiste&nbsp;recorrer</span></h2>
+  <div><div><p>Soy Orne, de LIS. Creative Studio, y Lumbre lo imaginé para mostrar cómo trabajo. Si tenés un edificio en marcha, te armo el nombre, la marca, el folleto y la web para que se pueda vender desde el&nbsp;pozo.</p><p style="margin-top:1em">La web la programo a medida, sin WordPress, y la mantengo actualizada yo: cuando se vende un departamento me avisás y lo cambio, así no tenés que aprender a usar&nbsp;nada.</p></div>
+  <div class="botones"><a href="https://liscreativestudio.com/#contact" class="btn inv">Contame tu emprendimiento</a><a href="/demo/lumbre/marca" class="btn linea">Ver la marca</a><a href="/demo/lumbre/brochure/lumbre-brochure.pdf" class="btn linea" target="_blank" rel="noopener">Ver el brochure</a></div></div>
+</section>
+</main>
+<footer>Lumbre es un proyecto demo de <a href="https://liscreativestudio.com">LIS. Creative Studio</a>. El edificio, las unidades, los planos y los datos son ficticios, y las fotos son ilustrativas, de&nbsp;Unsplash.</footer>
+<script src="/demo/lumbre/v2.js" defer></script>
 </body>
 </html>
